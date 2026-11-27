@@ -8,16 +8,13 @@ export default {
         mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {
-        bg:      '#050814',
-        surface: '#070b14',
-        card:    '#0b1221',
-        border:  '#0e3a5e',
-        accent:  '#06b6d4',
-        accent2: '#10b981',
+        bg:      '#000000',
+        surface: '#0a0a0a',
+        card:    '#0a0a0a',
+        border:  '#262626',
+        accent:  '#ffffff',
+        accent2: '#d4d4d4',
       },
-      animation: {
-        'pulse-slow': 'pulse 3s ease-in-out infinite',
-      }
     },
   },
   plugins: [],

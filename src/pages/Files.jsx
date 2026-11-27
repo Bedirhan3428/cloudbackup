@@ -51,11 +51,11 @@ function getFileColor(name) {
   const codeExts = ['py', 'js', 'ts', 'jsx', 'tsx', 'html', 'css', 'json', 'sql', 'sh', 'bat']
   const docExts = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt', 'csv']
 
-  if (imgExts.includes(ext)) return 'text-emerald-400'
+  if (imgExts.includes(ext)) return 'text-white'
   if (vidExts.includes(ext)) return 'text-purple-400'
   if (audExts.includes(ext)) return 'text-pink-400'
   if (arcExts.includes(ext)) return 'text-orange-400'
-  if (codeExts.includes(ext)) return 'text-cyan-400'
+  if (codeExts.includes(ext)) return 'text-white'
   if (docExts.includes(ext)) return 'text-blue-400'
   return 'text-slate-400'
 }
@@ -236,16 +236,16 @@ export default function Files() {
   const filteredFiles = search ? files.filter(f => f.name.toLowerCase().includes(search.toLowerCase())) : files
 
   return (
-    <div className="p-6 h-full flex flex-col animate-fade-in" onClick={() => { setSelected(null); setContextMenu(null) }}>
+    <div className="p-6 h-full flex flex-col " onClick={() => { setSelected(null); setContextMenu(null) }}>
 
       {/* ═══ TOOLBAR ═══ */}
-      <div className="flex items-center gap-2 mb-3 animate-slide-up">
+      <div className="flex items-center gap-2 mb-3 ">
         {/* Navigation Buttons */}
         <div className="flex items-center gap-0.5">
           <button
             onClick={goBack}
             disabled={historyIdx <= 0}
-            className="p-2 rounded-lg hover:bg-cyan-500/10 disabled:opacity-30 disabled:hover:bg-transparent text-cyan-600 hover:text-cyan-400 transition-all"
+            className="p-2 rounded-lg hover:bg-neutral-900 disabled:opacity-30 disabled:hover:bg-transparent text-neutral-400 hover:text-white "
             title="Geri"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -253,7 +253,7 @@ export default function Files() {
           <button
             onClick={goForward}
             disabled={historyIdx >= history.length - 1}
-            className="p-2 rounded-lg hover:bg-cyan-500/10 disabled:opacity-30 disabled:hover:bg-transparent text-cyan-600 hover:text-cyan-400 transition-all"
+            className="p-2 rounded-lg hover:bg-neutral-900 disabled:opacity-30 disabled:hover:bg-transparent text-neutral-400 hover:text-white "
             title="İleri"
           >
             <ChevronRight className="w-4 h-4" />
@@ -261,7 +261,7 @@ export default function Files() {
           <button
             onClick={goUp}
             disabled={!currentDir}
-            className="p-2 rounded-lg hover:bg-cyan-500/10 disabled:opacity-30 disabled:hover:bg-transparent text-cyan-600 hover:text-cyan-400 transition-all"
+            className="p-2 rounded-lg hover:bg-neutral-900 disabled:opacity-30 disabled:hover:bg-transparent text-neutral-400 hover:text-white "
             title="Yukarı"
           >
             <ArrowUp className="w-4 h-4" />
@@ -269,10 +269,10 @@ export default function Files() {
           <button
             onClick={() => browse(currentDir)}
             disabled={loading}
-            className="p-2 rounded-lg hover:bg-cyan-500/10 text-cyan-600 hover:text-cyan-400 transition-all"
+            className="p-2 rounded-lg hover:bg-neutral-900 text-neutral-400 hover:text-white "
             title="Yenile"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${loading ? '' : ''}`} />
           </button>
         </div>
 
@@ -285,7 +285,7 @@ export default function Files() {
                 value={pathInput}
                 onChange={e => setPathInput(e.target.value)}
                 onBlur={() => setEditingPath(false)}
-                className="w-full bg-[#050810] border border-cyan-500/50 rounded-lg px-3 py-1.5 text-sm text-cyan-200 
+                className="w-full bg-[#050810] border border-cyan-500/50 rounded-lg px-3 py-1.5 text-sm text-white 
                            font-mono outline-none focus:ring-2 focus:ring-cyan-500/20"
                 placeholder="Yol girin..."
               />
@@ -293,14 +293,14 @@ export default function Files() {
           ) : (
             <div
               onClick={(e) => { e.stopPropagation(); setEditingPath(true); setPathInput(currentDir) }}
-              className="flex items-center gap-0 bg-[#050810] border border-cyan-900/40 rounded-lg px-2 py-1.5 cursor-text
-                         hover:border-cyan-500/30 transition-colors min-h-[34px] overflow-hidden"
+              className="flex items-center gap-0 bg-[#050810] border border-neutral-800 rounded-lg px-2 py-1.5 cursor-text
+                         hover:border-neutral-700  min-h-[34px] overflow-hidden"
             >
               {/* Root Icon */}
               <button
                 onClick={(e) => { e.stopPropagation(); navigateTo('') }}
-                className="flex items-center gap-1.5 px-1.5 py-0.5 rounded hover:bg-cyan-500/10 text-sm text-cyan-500 
-                           hover:text-cyan-400 transition-colors flex-shrink-0"
+                className="flex items-center gap-1.5 px-1.5 py-0.5 rounded hover:bg-neutral-900 text-sm text-neutral-300 
+                           hover:text-white  flex-shrink-0"
               >
                 <Monitor className="w-3.5 h-3.5" />
                 <span className="text-xs font-medium">Bu Bilgisayar</span>
@@ -311,8 +311,8 @@ export default function Files() {
                   <ChevronRight className="w-3.5 h-3.5 text-slate-600 mx-0.5" />
                   <button
                     onClick={(e) => { e.stopPropagation(); handleBreadcrumbClick(i) }}
-                    className="px-1.5 py-0.5 rounded hover:bg-cyan-500/10 text-sm text-cyan-300 
-                               hover:text-cyan-400 font-mono font-medium transition-colors truncate max-w-[150px]"
+                    className="px-1.5 py-0.5 rounded hover:bg-neutral-900 text-sm text-white 
+                               hover:text-white font-mono font-medium  truncate max-w-[150px]"
                     title={part}
                   >
                     {part}
@@ -329,25 +329,25 @@ export default function Files() {
           <input
             value={search}
             onChange={e => setSearch(e.target.value)}
-             className="w-full bg-[#050810] border border-cyan-900/40 rounded-lg pl-9 pr-3 py-1.5 text-sm 
-                        text-cyan-300 placeholder-cyan-800/40 outline-none focus:border-cyan-500/40 transition-colors font-mono"
+             className="w-full bg-[#050810] border border-neutral-800 rounded-lg pl-9 pr-3 py-1.5 text-sm 
+                        text-white placeholder-cyan-800/40 outline-none focus:border-white/40  font-mono"
             placeholder="Ara..."
             onClick={e => e.stopPropagation()}
           />
         </div>
 
         {/* View Mode */}
-         <div className="flex items-center gap-0 border border-cyan-900/40 rounded-lg overflow-hidden flex-shrink-0">
+         <div className="flex items-center gap-0 border border-neutral-800 rounded-lg overflow-hidden flex-shrink-0">
           <button
             onClick={() => setViewMode('grid')}
-            className={`p-2 transition-colors ${viewMode === 'grid' ? 'bg-cyan-500/15 text-cyan-400' : 'text-cyan-700 hover:text-cyan-400 hover:bg-cyan-500/10'}`}
+            className={`p-2  ${viewMode === 'grid' ? 'bg-white/10 text-white' : 'text-neutral-500 hover:text-white hover:bg-neutral-900'}`}
             title="Izgara görünümü"
           >
             <LayoutGrid className="w-4 h-4" />
           </button>
           <button
             onClick={() => setViewMode('list')}
-            className={`p-2 transition-colors ${viewMode === 'list' ? 'bg-cyan-500/15 text-cyan-400' : 'text-cyan-700 hover:text-cyan-400 hover:bg-cyan-500/10'}`}
+            className={`p-2  ${viewMode === 'list' ? 'bg-white/10 text-white' : 'text-neutral-500 hover:text-white hover:bg-neutral-900'}`}
             title="Liste görünümü"
           >
             <LayoutList className="w-4 h-4" />
@@ -356,11 +356,11 @@ export default function Files() {
       </div>
 
       {/* ═══ CONTENT AREA ═══ */}
-       <div className="flex-1 bg-[#050810] border border-cyan-900/30 rounded-xl overflow-auto min-h-0">
+       <div className="flex-1 bg-[#050810] border border-neutral-800 rounded-xl overflow-auto min-h-0">
         {loading ? (
           <div className="flex items-center justify-center h-full">
             <div className="text-center">
-              <RefreshCw className="w-8 h-8 animate-spin mx-auto mb-3 text-blue-500/40" />
+              <RefreshCw className="w-8 h-8  mx-auto mb-3 text-blue-500/40" />
               <p className="text-slate-600 text-sm">Yükleniyor...</p>
             </div>
           </div>
@@ -380,17 +380,17 @@ export default function Files() {
             {filteredFolders.map(folder => (
               <div
                 key={'folder-' + folder}
-                 className={`group flex flex-col items-center gap-1.5 p-3 rounded-xl cursor-pointer transition-all
+                 className={`group flex flex-col items-center gap-1.5 p-3 rounded-xl cursor-pointer 
                             select-none hover:bg-cyan-500/5
-                            ${selected === 'folder-' + folder ? 'bg-cyan-500/10 ring-1 ring-cyan-500/30' : ''}`}
+                            ${selected === 'folder-' + folder ? 'bg-neutral-900 ring-1 ring-cyan-500/30' : ''}`}
                 onClick={(e) => { e.stopPropagation(); setSelected('folder-' + folder) }}
                 onDoubleClick={() => navigateTo(currentDir ? currentDir + '\\' + folder : folder)}
                 onContextMenu={(e) => handleContextMenu(e, folder, 'folder')}
               >
                 <div className="relative">
-                  <Folder className="w-12 h-12 text-amber-400/80 group-hover:text-amber-400 transition-colors fill-amber-400/20 group-hover:fill-amber-400/30" />
+                  <Folder className="w-12 h-12 text-amber-400/80 group-hover:text-amber-400  fill-amber-400/20 group-hover:fill-amber-400/30" />
                 </div>
-                <span className="text-xs text-slate-400 group-hover:text-slate-200 text-center truncate w-full leading-tight transition-colors"
+                <span className="text-xs text-slate-400 group-hover:text-slate-200 text-center truncate w-full leading-tight "
                       title={folder}>
                   {folder}
                 </span>
@@ -401,15 +401,15 @@ export default function Files() {
             {filteredFiles.map(f => (
               <div
                 key={'file-' + f.path}
-                 className={`group flex flex-col items-center gap-1.5 p-3 rounded-xl cursor-pointer transition-all
+                 className={`group flex flex-col items-center gap-1.5 p-3 rounded-xl cursor-pointer 
                             select-none hover:bg-cyan-500/5
-                            ${selected === f.path ? 'bg-cyan-500/10 ring-1 ring-cyan-500/30' : ''}
+                            ${selected === f.path ? 'bg-neutral-900 ring-1 ring-cyan-500/30' : ''}
                            ${deleting === f.path ? 'opacity-40 pointer-events-none' : ''}`}
                 onClick={(e) => { e.stopPropagation(); setSelected(f.path) }}
                 onContextMenu={(e) => handleContextMenu(e, f, 'file')}
                 onDoubleClick={() => handleDownload(f)}
               >
-                <div className={`relative ${getFileColor(f.name)} group-hover:brightness-125 transition-all`}>
+                <div className={`relative ${getFileColor(f.name)} group-hover:brightness-125 `}>
                   {getFileIcon(f.name) ? (
                     <div className="w-12 h-12 flex items-center justify-center">
                       <div className="transform scale-[2]">{getFileIcon(f.name)}</div>
@@ -418,7 +418,7 @@ export default function Files() {
                     <File className="w-12 h-12" />
                   )}
                 </div>
-                <span className="text-xs text-slate-400 group-hover:text-slate-200 text-center truncate w-full leading-tight transition-colors"
+                <span className="text-xs text-slate-400 group-hover:text-slate-200 text-center truncate w-full leading-tight "
                       title={f.name}>
                   {f.name}
                 </span>
@@ -430,7 +430,7 @@ export default function Files() {
           /* ─── LIST VIEW ─── */
           <table className="w-full text-sm">
             <thead className="sticky top-0 z-10">
-               <tr className="border-b border-cyan-900/30 bg-[#070b14]">
+               <tr className="border-b border-neutral-800 bg-neutral-950">
                 {['Ad', 'Tür', 'Boyut', 'Makine', 'Tarih', ''].map(h => (
                   <th key={h} className="px-4 py-2.5 text-left text-[10px] font-semibold text-slate-500 uppercase tracking-wider first:pl-5 last:pr-5">
                     {h}
@@ -443,7 +443,7 @@ export default function Files() {
               {filteredFolders.map(folder => (
                 <tr
                   key={'folder-' + folder}
-                  className={`border-b border-[#162033]/30 cursor-pointer transition-colors group select-none
+                  className={`border-b border-[#162033]/30 cursor-pointer  group select-none
                              ${selected === 'folder-' + folder ? 'bg-blue-500/8' : 'hover:bg-white/[0.02]'}`}
                   onClick={(e) => { e.stopPropagation(); setSelected('folder-' + folder) }}
                   onDoubleClick={() => navigateTo(currentDir ? currentDir + '\\' + folder : folder)}
@@ -467,7 +467,7 @@ export default function Files() {
               {filteredFiles.map(f => (
                 <tr
                   key={'file-' + f.path}
-                  className={`border-b border-[#162033]/30 cursor-pointer transition-colors group select-none
+                  className={`border-b border-[#162033]/30 cursor-pointer  group select-none
                              ${selected === f.path ? 'bg-blue-500/8' : 'hover:bg-white/[0.02]'}
                              ${deleting === f.path ? 'opacity-40 pointer-events-none' : ''}`}
                   onClick={(e) => { e.stopPropagation(); setSelected(f.path) }}
@@ -491,19 +491,19 @@ export default function Files() {
                   </td>
                   <td className="px-4 py-2.5 text-xs text-slate-600 whitespace-nowrap">{timeAgo(f.backup_time || f.updated)}</td>
                   <td className="pr-5 py-2.5">
-                    <div className="flex items-center justify-end gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="flex items-center justify-end gap-1.5 opacity-0 group-hover:opacity-100 ">
                       <button
                         onClick={(e) => { e.stopPropagation(); handleDownload(f) }}
                         disabled={downloading === f.path}
-                        className="p-1.5 rounded-lg text-blue-400/70 hover:text-blue-400 hover:bg-blue-500/10 transition-all"
+                        className="p-1.5 rounded-lg text-blue-400/70 hover:text-blue-400 hover:bg-blue-500/10 "
                         title="İndir"
                       >
-                        <Download className={`w-3.5 h-3.5 ${downloading === f.path ? 'animate-bounce' : ''}`} />
+                        <Download className={`w-3.5 h-3.5 ${downloading === f.path ? '' : ''}`} />
                       </button>
                       <button
                         onClick={(e) => { e.stopPropagation(); handleDelete(f) }}
                         disabled={deleting === f.path}
-                        className="p-1.5 rounded-lg text-rose-400/70 hover:text-rose-400 hover:bg-rose-500/10 transition-all"
+                        className="p-1.5 rounded-lg text-rose-400/70 hover:text-rose-400 hover:bg-rose-500/10 "
                         title="Sil"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -535,8 +535,8 @@ export default function Files() {
       {/* ═══ CONTEXT MENU ═══ */}
       {contextMenu && (
         <div
-           className="fixed z-50 bg-[#0b1221] border border-cyan-900/30 rounded-xl shadow-2xl shadow-black/50 
-                      py-1.5 min-w-[180px] animate-fade-in"
+           className="fixed z-50 bg-[#0a0a0a] border border-neutral-800 rounded-xl shadow-2xl shadow-black/50 
+                      py-1.5 min-w-[180px] "
           style={{ left: contextMenu.x, top: contextMenu.y }}
           onClick={e => e.stopPropagation()}
         >
@@ -547,7 +547,7 @@ export default function Files() {
                   navigateTo(currentDir ? currentDir + '\\' + contextMenu.item : contextMenu.item)
                   setContextMenu(null)
                 }}
-                className="w-full flex items-center gap-3 px-4 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
+                className="w-full flex items-center gap-3 px-4 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white "
               >
                 <Folder className="w-4 h-4 text-amber-400/80" />
                 Aç
@@ -557,7 +557,7 @@ export default function Files() {
             <>
               <button
                 onClick={() => handleDownload(contextMenu.item)}
-                className="w-full flex items-center gap-3 px-4 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
+                className="w-full flex items-center gap-3 px-4 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white "
               >
                 <Download className="w-4 h-4 text-blue-400" />
                 İndir
@@ -565,7 +565,7 @@ export default function Files() {
               <div className="border-t border-[#1e2d44] my-1" />
               <button
                 onClick={() => handleDelete(contextMenu.item)}
-                className="w-full flex items-center gap-3 px-4 py-2 text-sm text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 transition-colors"
+                className="w-full flex items-center gap-3 px-4 py-2 text-sm text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 "
               >
                 <Trash2 className="w-4 h-4" />
                 Sil
@@ -577,8 +577,8 @@ export default function Files() {
 
       {/* ═══ TOAST ═══ */}
       {toast && (
-         <div className="fixed bottom-6 right-6 bg-[#0b1221] border border-cyan-500/20 rounded-xl px-5 py-3.5 text-sm 
-                         shadow-2xl shadow-cyan-500/5 z-50 text-cyan-200 backdrop-blur-lg font-mono animate-slide-up">
+         <div className="fixed bottom-6 right-6 bg-[#0a0a0a] border border-neutral-800 rounded-xl px-5 py-3.5 text-sm 
+                         shadow-2xl shadow-cyan-500/5 z-50 text-white backdrop-blur-lg font-mono ">
           {toast}
         </div>
       )}

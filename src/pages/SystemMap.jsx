@@ -172,11 +172,11 @@ export default function SystemMap() {
       {/* Üst Başlık ve Cihaz Durumu */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400 tracking-widest flex items-center gap-3">
-            <Network className="w-6 h-6 text-cyan-400" />
+          <h1 className="text-2xl font-black text-white tracking-widest flex items-center gap-3">
+            <Network className="w-6 h-6 text-white" />
             SYSTEM EXPLORER & BOT
           </h1>
-          <p className="text-[10px] font-mono text-cyan-600 uppercase tracking-[0.2em] mt-1">
+          <p className="text-[10px] font-mono text-neutral-400 uppercase tracking-[0.2em] mt-1">
             Remote File Navigator, USB Monitor & Priority Pull
           </p>
         </div>
@@ -187,11 +187,11 @@ export default function SystemMap() {
               key={a.machine_name}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono border flex items-center gap-2 ${
                 a.online
-                  ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-                  : 'bg-slate-900 text-cyan-700 border-cyan-900/30'
+                  ? 'bg-neutral-900 text-white border-neutral-700'
+                  : 'bg-slate-900 text-neutral-500 border-neutral-800'
               }`}
             >
-              <span className={`w-2 h-2 rounded-full ${a.online ? 'bg-emerald-400 animate-pulse' : 'bg-cyan-900'}`} />
+              <span className={`w-2 h-2 rounded-full ${a.online ? 'bg-white ' : 'bg-cyan-900'}`} />
               {a.machine_name}
             </div>
           ))}
@@ -199,9 +199,9 @@ export default function SystemMap() {
       </div>
 
       {/* HIZLI KLASÖRLER, DİSKLER VE FLASH SÜRÜCÜLER ÇUBUĞU */}
-      <div className="bg-[#0b1221]/90 border border-cyan-500/20 rounded-xl p-3.5 space-y-3">
+      <div className="bg-[#0a0a0a] border border-neutral-800 rounded-xl p-3.5 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-mono font-bold text-cyan-500 uppercase tracking-wider mr-1">
+          <span className="text-[10px] font-mono font-bold text-neutral-300 uppercase tracking-wider mr-1">
             Hızlı Klasörler:
           </span>
           {quickFolders.map(q => {
@@ -210,14 +210,14 @@ export default function SystemMap() {
               <button
                 key={q.path}
                 onClick={() => openFolder(q.path)}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-mono flex items-center gap-1.5 border transition-all ${
+                className={`px-2.5 py-1.5 rounded-lg text-xs font-mono flex items-center gap-1.5 border  ${
                   active
-                    ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/50'
-                    : 'bg-[#070b14] text-cyan-400 border-cyan-900/40 hover:border-cyan-500/40'
+                    ? 'bg-white text-black text-white border-cyan-400/50'
+                    : 'bg-neutral-950 text-white border-neutral-800 hover:border-white/40'
                 }`}
                 title={q.path}
               >
-                <Folder className="w-3.5 h-3.5 text-cyan-400" />
+                <Folder className="w-3.5 h-3.5 text-white" />
                 {q.label}
               </button>
             )
@@ -225,7 +225,7 @@ export default function SystemMap() {
 
           <span className="text-cyan-900 mx-1">|</span>
 
-          <span className="text-[10px] font-mono font-bold text-cyan-500 uppercase tracking-wider mr-1">
+          <span className="text-[10px] font-mono font-bold text-neutral-300 uppercase tracking-wider mr-1">
             Diskler:
           </span>
           {fixedDrives.map(d => {
@@ -234,16 +234,16 @@ export default function SystemMap() {
               <button
                 key={d.path}
                 onClick={() => openFolder(d.path)}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-mono flex items-center gap-1.5 border transition-all ${
+                className={`px-2.5 py-1.5 rounded-lg text-xs font-mono flex items-center gap-1.5 border  ${
                   active
-                    ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/50'
-                    : 'bg-[#070b14] text-slate-300 border-cyan-900/40 hover:border-cyan-500/40'
+                    ? 'bg-white text-black text-white border-cyan-400/50'
+                    : 'bg-neutral-950 text-slate-300 border-neutral-800 hover:border-white/40'
                 }`}
                 title={d.path}
               >
-                <HardDrive className="w-3.5 h-3.5 text-cyan-400" />
+                <HardDrive className="w-3.5 h-3.5 text-white" />
                 <span>{d.label}</span>
-                {d.free_human && <span className="text-[10px] text-cyan-600">({d.free_human} boş)</span>}
+                {d.free_human && <span className="text-[10px] text-neutral-400">({d.free_human} boş)</span>}
               </button>
             )
           })}
@@ -255,7 +255,7 @@ export default function SystemMap() {
             Flash / USB:
           </span>
           {flashDrives.length === 0 ? (
-            <span className="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-[#070b14] text-cyan-700 border border-cyan-900/30">
+            <span className="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-neutral-950 text-neutral-500 border border-neutral-800">
               Takılı Flash Yok
             </span>
           ) : (
@@ -265,7 +265,7 @@ export default function SystemMap() {
                 <button
                   key={f.path}
                   onClick={() => openFolder(f.path)}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-mono flex items-center gap-1.5 border transition-all ${
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-mono flex items-center gap-1.5 border  ${
                     active
                       ? 'bg-amber-500/20 text-amber-200 border-amber-400/60'
                       : 'bg-amber-500/10 text-amber-300 border-amber-500/30 hover:border-amber-400/50'
@@ -274,7 +274,7 @@ export default function SystemMap() {
                 >
                   <Usb className="w-3.5 h-3.5 text-amber-400" />
                   <span>{f.label}</span>
-                  {f.online && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />}
+                  {f.online && <span className="w-1.5 h-1.5 rounded-full bg-white " />}
                 </button>
               )
             })
@@ -285,13 +285,13 @@ export default function SystemMap() {
       {/* ANA İKİ SÜTUNLU ALAN */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 min-h-[650px]">
         {/* SOL PANEL: TÜM KLASÖRLER GEZGİNİ */}
-        <div className="lg:col-span-7 bg-[#0b1221]/90 border border-cyan-500/20 rounded-xl flex flex-col overflow-hidden">
+        <div className="lg:col-span-7 bg-[#0a0a0a] border border-neutral-800 rounded-xl flex flex-col overflow-hidden">
           {/* Adres Çubuğu (İstenilen Yolu Yazıp Gitme + Üst Klasör) */}
-          <form onSubmit={handleAddressSubmit} className="bg-[#070b14] border-b border-cyan-900/50 p-3 flex items-center gap-2">
+          <form onSubmit={handleAddressSubmit} className="bg-neutral-950 border-b border-neutral-800 p-3 flex items-center gap-2">
             <button
               type="button"
               onClick={() => openFolder(getParentPath(selectedDir))}
-              className="p-2 rounded-lg bg-[#050810] border border-cyan-900/50 text-cyan-400 hover:border-cyan-500/50 transition-colors flex-shrink-0"
+              className="p-2 rounded-lg bg-[#050810] border border-neutral-800 text-white hover:border-cyan-500/50  flex-shrink-0"
               title="Üst Klasör"
             >
               <CornerUpLeft className="w-4 h-4" />
@@ -320,26 +320,26 @@ export default function SystemMap() {
               className="btn-ghost px-2.5 py-1.5 text-xs font-mono flex items-center gap-1.5 flex-shrink-0"
               title="Yenile"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${sendingCmd ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${sendingCmd ? '' : ''}`} />
             </button>
           </form>
 
           {/* Breadcrumb + Son Güncelleme */}
-          <div className="bg-[#050810] px-3.5 py-2 border-b border-cyan-900/30 flex items-center justify-between gap-2">
+          <div className="bg-[#050810] px-3.5 py-2 border-b border-neutral-800 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1 overflow-x-auto whitespace-nowrap hide-scrollbar">
               {breadcrumbs.map((c, idx) => (
                 <div key={c.path} className="flex items-center">
                   <button
                     onClick={() => openFolder(c.path)}
-                    className={`text-xs font-mono px-2 py-0.5 rounded transition-colors ${
+                    className={`text-xs font-mono px-2 py-0.5 rounded  ${
                       idx === breadcrumbs.length - 1
-                        ? 'text-cyan-300 bg-cyan-900/30'
-                        : 'text-cyan-600 hover:text-cyan-300'
+                        ? 'text-white bg-neutral-800'
+                        : 'text-neutral-400 hover:text-white'
                     }`}
                   >
                     {c.label}
                   </button>
-                  {idx < breadcrumbs.length - 1 && <ChevronRight className="w-3 h-3 text-cyan-800" />}
+                  {idx < breadcrumbs.length - 1 && <ChevronRight className="w-3 h-3 text-neutral-600" />}
                 </div>
               ))}
             </div>
@@ -353,16 +353,16 @@ export default function SystemMap() {
                 <Zap className="w-3 h-3" />
                 Klasörü Öncelikli Çek
               </button>
-              <span className="text-[10px] font-mono text-cyan-600">
+              <span className="text-[10px] font-mono text-neutral-400">
                 {currentDirObj?.updated_at ? new Date(currentDirObj.updated_at).toLocaleTimeString() : ''}
               </span>
             </div>
           </div>
 
           {/* Klasör İçi Arama */}
-          <div className="p-2.5 border-b border-cyan-900/20 bg-[#070b14]/50 flex items-center justify-between gap-3">
+          <div className="p-2.5 border-b border-neutral-900 bg-neutral-950 flex items-center justify-between gap-3">
             <div className="relative flex-1">
-              <Search className="w-3.5 h-3.5 text-cyan-700 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 className="inp pl-8 py-1 text-xs font-mono"
                 placeholder="Bu klasörde filtrele..."
@@ -370,7 +370,7 @@ export default function SystemMap() {
                 onChange={e => setDirFilter(e.target.value)}
               />
             </div>
-            <span className="text-[10px] font-mono text-cyan-600 flex-shrink-0 pr-1">
+            <span className="text-[10px] font-mono text-neutral-400 flex-shrink-0 pr-1">
               {currentEntries.length} öğe
             </span>
           </div>
@@ -385,7 +385,7 @@ export default function SystemMap() {
                 </button>
               </div>
             ) : currentEntries.length === 0 ? (
-              <div className="h-64 flex flex-col items-center justify-center text-cyan-700 font-mono text-xs gap-3">
+              <div className="h-64 flex flex-col items-center justify-center text-neutral-500 font-mono text-xs gap-3">
                 <Folder className="w-8 h-8 opacity-40" />
                 <span>{currentDirObj ? 'Klasör boş veya filtreyle eşleşen öğe yok.' : 'Klasör içeriği taranıyor...'}</span>
                 <button
@@ -400,7 +400,7 @@ export default function SystemMap() {
               currentEntries.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between p-2.5 rounded-lg bg-[#070b14] border border-cyan-900/30 hover:border-cyan-500/40 transition-all group"
+                  className="flex items-center justify-between p-2.5 rounded-lg bg-neutral-950 border border-neutral-800 hover:border-white/40  group"
                 >
                   <div
                     className="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer"
@@ -413,15 +413,15 @@ export default function SystemMap() {
                     }}
                   >
                     {item.is_dir ? (
-                      <Folder className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                      <Folder className="w-4 h-4 text-white flex-shrink-0" />
                     ) : (
-                      <FileText className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                      <FileText className="w-4 h-4 text-white flex-shrink-0" />
                     )}
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs font-mono text-slate-200 truncate group-hover:text-cyan-300">
+                      <div className="text-xs font-mono text-slate-200 truncate group-hover:text-white">
                         {item.name}
                       </div>
-                      <div className="text-[10px] font-mono text-cyan-700">
+                      <div className="text-[10px] font-mono text-neutral-500">
                         {item.is_dir ? 'Klasör' : (item.size_human || `${item.size} B`)} • {item.modified || ''}
                       </div>
                     </div>
@@ -432,7 +432,7 @@ export default function SystemMap() {
                       <>
                         <button
                           onClick={() => openFolder(item.path)}
-                          className="px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono hover:bg-emerald-500/20"
+                          className="px-2.5 py-1 rounded bg-neutral-900 border border-neutral-700 text-white text-[10px] font-mono hover:bg-neutral-800"
                         >
                           Aç / Listele
                         </button>
@@ -457,7 +457,7 @@ export default function SystemMap() {
                         </button>
                         <button
                           onClick={() => triggerCommand(`Dosyayı oku ${item.path}`, 'READ_FILE')}
-                          className="px-2.5 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-[10px] font-mono hover:bg-cyan-500/20"
+                          className="px-2.5 py-1 rounded bg-neutral-900 border border-neutral-700 text-white text-[10px] font-mono hover:bg-white text-black"
                         >
                           Oku
                         </button>
@@ -471,18 +471,18 @@ export default function SystemMap() {
         </div>
 
         {/* SAĞ PANEL: BOT ASİSTANI */}
-        <div className="lg:col-span-5 bg-[#0b1221]/90 border border-cyan-500/20 rounded-xl flex flex-col overflow-hidden">
-          <div className="bg-[#070b14] border-b border-cyan-900/50 p-3.5 flex items-center justify-between">
+        <div className="lg:col-span-5 bg-[#0a0a0a] border border-neutral-800 rounded-xl flex flex-col overflow-hidden">
+          <div className="bg-neutral-950 border-b border-neutral-800 p-3.5 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-              <span className="text-xs font-mono font-bold text-cyan-300 tracking-wider uppercase">
+              <span className="w-2 h-2 rounded-full bg-cyan-400 " />
+              <span className="text-xs font-mono font-bold text-white tracking-wider uppercase">
                 KOMUT & DOSYA OKUMA BOTU
               </span>
             </div>
             {botCommands.length > 0 && (
               <button
                 onClick={() => api.clearBotCommands()}
-                className="text-cyan-700 hover:text-red-400 p-1 transition-colors"
+                className="text-neutral-500 hover:text-red-400 p-1 "
                 title="Geçmişi Temizle"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -491,16 +491,16 @@ export default function SystemMap() {
           </div>
 
           {/* Hızlı Komut Butonları */}
-          <div className="bg-[#050810] px-3.5 py-2 border-b border-cyan-900/30 flex items-center gap-2 overflow-x-auto hide-scrollbar">
+          <div className="bg-[#050810] px-3.5 py-2 border-b border-neutral-800 flex items-center gap-2 overflow-x-auto hide-scrollbar">
             <button
               onClick={() => triggerCommand('Klasörü listele Masaüstü')}
-              className="px-2.5 py-1 rounded bg-cyan-950/50 border border-cyan-800/40 text-[10px] font-mono text-cyan-300 hover:border-cyan-500/50 whitespace-nowrap"
+              className="px-2.5 py-1 rounded bg-neutral-950 border border-neutral-800 text-[10px] font-mono text-white hover:border-cyan-500/50 whitespace-nowrap"
             >
               Klasörü listele Masaüstü
             </button>
             <button
               onClick={() => triggerCommand('Dosyayı oku Masaüstü/mat son 1.docx')}
-              className="px-2.5 py-1 rounded bg-cyan-950/50 border border-cyan-800/40 text-[10px] font-mono text-cyan-300 hover:border-cyan-500/50 whitespace-nowrap"
+              className="px-2.5 py-1 rounded bg-neutral-950 border border-neutral-800 text-[10px] font-mono text-white hover:border-cyan-500/50 whitespace-nowrap"
             >
               Dosyayı oku Masaüstü/mat son 1.docx
             </button>
@@ -515,7 +515,7 @@ export default function SystemMap() {
           {/* Bot Mesaj Akışı */}
           <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
             {botCommands.length === 0 ? (
-              <div className="h-64 flex flex-col items-center justify-center text-cyan-700 font-mono text-xs gap-2 text-center">
+              <div className="h-64 flex flex-col items-center justify-center text-neutral-500 font-mono text-xs gap-2 text-center">
                 <span>Komut yazın veya sol listeden dosya seçin</span>
               </div>
             ) : (
@@ -523,17 +523,17 @@ export default function SystemMap() {
                 <div key={cmd.commandId} className="space-y-2">
                   {/* Kullanıcı Komutu */}
                   <div className="flex justify-end">
-                    <div className="bg-cyan-600/20 border border-cyan-500/40 text-cyan-200 rounded-xl rounded-tr-none px-3.5 py-2 text-xs font-mono max-w-[85%]">
+                    <div className="bg-neutral-900 border border-white/40 text-white rounded-xl rounded-tr-none px-3.5 py-2 text-xs font-mono max-w-[85%]">
                       {cmd.raw}
                     </div>
                   </div>
 
                   {/* Bot Yanıtı */}
                   <div className="flex justify-start">
-                    <div className="bg-[#070b14] border border-cyan-900/50 rounded-xl rounded-tl-none p-3.5 text-xs font-mono w-full max-w-[96%]">
+                    <div className="bg-neutral-950 border border-neutral-800 rounded-xl rounded-tl-none p-3.5 text-xs font-mono w-full max-w-[96%]">
                       {(cmd.status === 'pending' || cmd.status === 'processing') && (
-                        <div className="flex items-center gap-2 text-cyan-400">
-                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <div className="flex items-center gap-2 text-white">
+                          <Loader2 className="w-3.5 h-3.5 " />
                           <span>İşleniyor ({cmd.target})...</span>
                         </div>
                       )}
@@ -552,7 +552,7 @@ export default function SystemMap() {
                               <span className="truncate">{cmd.result?.name || cmd.resolved_path}</span>
                             </div>
                             {cmd.result?.size_human && (
-                              <div className="text-[10px] text-cyan-600 mt-0.5">
+                              <div className="text-[10px] text-neutral-400 mt-0.5">
                                 {cmd.result.size_human}
                               </div>
                             )}
@@ -563,7 +563,7 @@ export default function SystemMap() {
                             className="btn-primary px-3 py-1.5 text-xs font-mono flex items-center gap-1.5 flex-shrink-0"
                           >
                             {downloadingId === cmd.commandId ? (
-                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                              <Loader2 className="w-3.5 h-3.5 " />
                             ) : (
                               <Download className="w-3.5 h-3.5" />
                             )}
@@ -574,9 +574,9 @@ export default function SystemMap() {
 
                       {cmd.status === 'completed' && cmd.type === 'LIST_DIR' && (
                         <div className="space-y-2">
-                          <div className="flex items-center justify-between border-b border-cyan-900/40 pb-1.5 text-cyan-400">
+                          <div className="flex items-center justify-between border-b border-neutral-800 pb-1.5 text-white">
                             <span className="truncate">{cmd.resolved_path || cmd.result?.path}</span>
-                            <span className="text-[10px] text-cyan-600 flex-shrink-0 ml-2">
+                            <span className="text-[10px] text-neutral-400 flex-shrink-0 ml-2">
                               {(cmd.result?.entries || []).length} öğe
                             </span>
                           </div>
@@ -584,20 +584,20 @@ export default function SystemMap() {
                             {(cmd.result?.entries || []).map((e, i) => (
                               <div
                                 key={i}
-                                className="flex items-center justify-between py-1 px-2 rounded bg-[#0b1221] hover:bg-cyan-950/30"
+                                className="flex items-center justify-between py-1 px-2 rounded bg-[#0a0a0a] hover:bg-neutral-950"
                               >
                                 <div className="flex items-center gap-2 truncate">
                                   {e.is_dir ? (
-                                    <Folder className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
+                                    <Folder className="w-3.5 h-3.5 text-white flex-shrink-0" />
                                   ) : (
-                                    <FileText className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
+                                    <FileText className="w-3.5 h-3.5 text-white flex-shrink-0" />
                                   )}
                                   <span className="text-slate-200 truncate">{e.name}</span>
                                 </div>
                                 {e.is_dir ? (
                                   <button
                                     onClick={() => openFolder(e.path)}
-                                    className="text-[10px] text-emerald-400 hover:underline flex-shrink-0 ml-2"
+                                    className="text-[10px] text-white hover:underline flex-shrink-0 ml-2"
                                   >
                                     Listele
                                   </button>
@@ -611,7 +611,7 @@ export default function SystemMap() {
                                     </button>
                                     <button
                                       onClick={() => triggerCommand(`Dosyayı oku ${e.path}`, 'READ_FILE')}
-                                      className="text-[10px] text-cyan-400 hover:underline"
+                                      className="text-[10px] text-white hover:underline"
                                     >
                                       Oku ({e.size_human || `${e.size} B`})
                                     </button>
@@ -625,12 +625,12 @@ export default function SystemMap() {
 
                       {cmd.status === 'completed' && cmd.type === 'READ_FILE' && (
                         <div className="space-y-2">
-                          <div className="flex items-center justify-between border-b border-cyan-900/40 pb-2 gap-2">
+                          <div className="flex items-center justify-between border-b border-neutral-800 pb-2 gap-2">
                             <div className="min-w-0">
-                              <div className="text-cyan-300 font-bold truncate">
+                              <div className="text-white font-bold truncate">
                                 {cmd.result?.name || cmd.resolved_path}
                               </div>
-                              <div className="text-[10px] text-cyan-600 truncate">
+                              <div className="text-[10px] text-neutral-400 truncate">
                                 {cmd.result?.size_human} • {cmd.result?.modified}
                               </div>
                             </div>
@@ -638,10 +638,10 @@ export default function SystemMap() {
                               <button
                                 onClick={() => handleDirectDownload(cmd)}
                                 disabled={downloadingId === cmd.commandId}
-                                className="px-2 py-1 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] flex items-center gap-1"
+                                className="px-2 py-1 rounded bg-neutral-900 border border-white/40 text-white text-[10px] flex items-center gap-1"
                               >
                                 {downloadingId === cmd.commandId ? (
-                                  <Loader2 className="w-3 h-3 animate-spin" />
+                                  <Loader2 className="w-3 h-3 " />
                                 ) : (
                                   <Download className="w-3 h-3" />
                                 )}
@@ -653,7 +653,7 @@ export default function SystemMap() {
                               >
                                 {copiedId === cmd.commandId ? (
                                   <>
-                                    <Check className="w-3 h-3 text-emerald-400" />
+                                    <Check className="w-3 h-3 text-white" />
                                     Kopyalandı
                                   </>
                                 ) : (
@@ -665,7 +665,7 @@ export default function SystemMap() {
                               </button>
                             </div>
                           </div>
-                          <pre className="bg-[#050810] border border-cyan-900/30 rounded-lg p-3 text-xs text-slate-200 whitespace-pre-wrap break-words max-h-80 overflow-y-auto custom-scrollbar font-mono">
+                          <pre className="bg-[#050810] border border-neutral-800 rounded-lg p-3 text-xs text-slate-200 whitespace-pre-wrap break-words max-h-80 overflow-y-auto custom-scrollbar font-mono">
                             {cmd.result?.content || '(İçerik boş)'}
                           </pre>
                         </div>
@@ -679,7 +679,7 @@ export default function SystemMap() {
           </div>
 
           {/* Komut Giriş Alanı */}
-          <form onSubmit={handleBotSubmit} className="bg-[#070b14] border-t border-cyan-900/50 p-3 flex gap-2">
+          <form onSubmit={handleBotSubmit} className="bg-neutral-950 border-t border-neutral-800 p-3 flex gap-2">
             <input
               className="inp font-mono text-xs flex-1"
               placeholder="Klasörü listele D:\ | Dosyayı oku ... | Dosyayı çek ..."
@@ -691,7 +691,7 @@ export default function SystemMap() {
               disabled={sendingCmd || !botInput.trim()}
               className="btn-primary px-4 flex items-center gap-1.5 flex-shrink-0"
             >
-              {sendingCmd ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+              {sendingCmd ? <Loader2 className="w-4 h-4 " /> : <Send className="w-4 h-4" />}
               Gönder
             </button>
           </form>

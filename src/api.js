@@ -192,22 +192,35 @@ const humanSize = (s) => {
 export const api = {
   preprocessZip,
   decompressLZMAPayload,
-  // ── Giriş kontrolü ──────────────────────────────────────────
+  // ── 2. Katman Güvenlik Kapısı (Firebase SHA-256 doğrulama) ───
+  verifyGatePassword: async (password) => {
+    try {
+      const msgBuffer = new TextEncoder().encode(password);
+      const hashBuffer = await window.crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashHex = Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+      const snap = await getDoc(doc(db, 'system', 'security'));
+      if (!snap.exists()) {
+        return { ok: false, error: 'Güvenlik yapılandırması bulunamadı.' };
+      }
+      const expected = snap.data().gate_password_hash;
+      if (expected && hashHex === expected) {
+        return { ok: true };
+      }
+      return { ok: false, error: 'Hatalı güvenlik şifresi.' };
+    } catch (e) {
+      return { ok: false, error: e.message };
+    }
+  },
+
+  // ── Giriş kontrolü (Anonim / otomatik kayıt kapalı) ───────────
   auth: async (key) => {
     try {
       const accountRef = doc(db, 'accounts', key);
       const d = await getDoc(accountRef);
       if (!d.exists()) {
-        await setDoc(accountRef, {
-          created_at: new Date().toISOString(),
-          key: key,
-          initial_machine: 'WebClient'
-        });
-        await setDoc(doc(db, 'accounts', key, 'data', 'config'), {
-          watch_paths: ['C:\\Users\\lenovo\\Desktop'],
-          sync_on_start: true,
-          max_file_size_mb: 100
-        });
+        return { ok: false, error: 'Geçersiz erişim anahtarı. Kayıtlı hesap bulunamadı.' };
       }
       return { ok: true };
     } catch (e) {

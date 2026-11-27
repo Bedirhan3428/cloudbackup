@@ -205,22 +205,16 @@ export default function Layout() {
 
   // Main navigation elements shared between Desktop & Drawer
   const renderSidebarContent = (isDrawer = false) => (
-    <div className="flex flex-col h-full bg-[#070b14]/90 backdrop-blur-xl border-r border-cyan-900/30">
+    <div className="flex flex-col h-full bg-black border-r border-neutral-800">
       {/* Logo */}
-      <div className="px-5 py-5 border-b border-cyan-900/30 flex items-center justify-between">
+      <div className="px-5 py-5 border-b border-neutral-800 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="relative w-8 h-8">
-            <div className="absolute inset-0 border border-cyan-500/30 rounded-lg animate-pulse-glow" />
-            <div className="w-8 h-8 rounded-lg bg-cyan-950/50 border border-cyan-500/30 flex items-center justify-center relative z-10">
-              <Cpu className="w-4 h-4 text-cyan-400" />
-            </div>
-          </div>
-          <span className="font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400 text-sm tracking-widest">ASHFIR</span>
+          <div className="w-7 h-7 rounded bg-white text-black flex items-center justify-center"><Cpu className="w-4 h-4" /></div><span className="font-bold text-white text-sm tracking-widest font-mono">ASHFIR</span>
         </div>
         {isDrawer && (
           <button 
             onClick={() => setMenuOpen(false)}
-            className="p-1.5 rounded-lg border border-cyan-900/30 text-cyan-500 hover:text-cyan-400"
+            className="p-1.5 rounded-lg border border-cyan-900/30 text-cyan-500 hover:text-white"
           >
             ✕
           </button>
@@ -228,17 +222,17 @@ export default function Layout() {
       </div>
 
       {/* Key badge */}
-      <div className="px-4 py-2.5 border-b border-cyan-900/30">
-        <div className="font-mono text-[9px] text-cyan-600/50 bg-[#050810] rounded px-2 py-1.5 truncate border border-cyan-900/20 tracking-wider">
+      <div className="px-4 py-2.5 border-b border-neutral-800">
+        <div className="font-mono text-[10px] text-neutral-400 bg-neutral-950 rounded px-2 py-1.5 truncate border border-neutral-800 tracking-wider">
           {getKey()}
         </div>
       </div>
 
       {/* Privacy Lock Card */}
       {privacyHash && (
-        <div className="px-4 py-3 border-b border-cyan-900/30 no-scramble">
+        <div className="px-4 py-3 border-b border-neutral-800 no-scramble">
           <div className="flex items-center justify-between mb-2">
-            <span className={`text-[8px] font-mono font-bold tracking-widest uppercase ${privacyLocked ? 'text-red-400' : 'text-emerald-400'}`}>
+            <span className={`text-[8px] font-mono font-bold tracking-widest uppercase ${privacyLocked ? 'text-red-400' : 'text-white'}`}>
               {privacyLocked ? '🔒 VERİ KİLİTLİ' : '🔓 GİZLİLİK AÇIK'}
             </span>
             {!privacyLocked && (
@@ -301,8 +295,8 @@ export default function Layout() {
             className={({ isActive }) =>
               `flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-mono font-bold tracking-wider uppercase transition-all duration-200 ` +
               (isActive
-                ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.1)]'
-                : 'text-cyan-700 hover:text-cyan-400 hover:bg-cyan-500/5 border border-transparent')
+                ? 'bg-white text-black border border-white'
+                : 'text-neutral-400 hover:text-white hover:bg-neutral-900 border border-transparent')
             }
           >
             <Icon className="w-4 h-4 flex-shrink-0" />
@@ -312,33 +306,33 @@ export default function Layout() {
       </nav>
 
       {/* Agent status */}
-      <div className="px-4 py-3 border-t border-cyan-900/30">
-        <div className="text-[9px] font-mono font-bold text-cyan-700 uppercase tracking-[0.2em] mb-2">
+      <div className="px-4 py-3 border-t border-neutral-800">
+        <div className="text-[9px] font-mono font-bold text-neutral-500 uppercase tracking-[0.2em] mb-2">
           Connected Nodes
         </div>
         {agents.length === 0 ? (
           <div className="flex items-center gap-2 text-[10px] text-cyan-800 font-mono">
-            <div className="w-1.5 h-1.5 rounded-full bg-cyan-900" />
+            <div className="w-1.5 h-1.5 rounded-full bg-neutral-700" />
             No agents linked
           </div>
         ) : (
           <div className="space-y-1.5">
             {agents.slice(0, 3).map(a => (
               <div key={a.machine_name} className="flex items-center gap-2">
-                <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${a.online ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]' : 'bg-cyan-900'}`} />
+                <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${a.online ? 'bg-white' : 'bg-neutral-700'}`} />
                 <div className="min-w-0">
-                  <div className="text-[10px] text-cyan-400/80 truncate font-mono">{a.machine_name}</div>
-                  <div className="text-[9px] text-cyan-700 font-mono">{a.files_uploaded} files</div>
+                  <div className="text-[10px] text-white truncate font-mono">{a.machine_name}</div>
+                  <div className="text-[9px] text-neutral-500 font-mono">{a.files_uploaded} files</div>
                 </div>
               </div>
             ))}
-            {agents.length > 3 && <div className="text-[9px] text-cyan-700 font-mono">+{agents.length - 3} more</div>}
+            {agents.length > 3 && <div className="text-[9px] text-neutral-500 font-mono">+{agents.length - 3} more</div>}
           </div>
         )}
         {onlineCount > 0 && (
           <div className="mt-2 flex items-center gap-1.5">
-            <Zap className="w-3 h-3 text-emerald-400" />
-            <span className="text-[9px] text-emerald-400 font-mono font-bold tracking-wider">{onlineCount} ONLINE</span>
+            <Zap className="w-3 h-3 text-white" />
+            <span className="text-[9px] text-white font-mono font-bold tracking-wider">{onlineCount} ONLINE</span>
           </div>
         )}
       </div>
@@ -347,7 +341,7 @@ export default function Layout() {
       <div className="px-3 pb-4">
         <button
           onClick={logout}
-          className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-mono text-cyan-800 hover:text-red-400 hover:bg-red-500/5 w-full transition-all border border-transparent hover:border-red-500/20 tracking-wider uppercase font-bold"
+          className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-mono text-neutral-500 hover:text-white hover:bg-neutral-900 w-full border border-transparent tracking-wider uppercase font-bold"
         >
           <LogOut className="w-4 h-4" />
           Disconnect
@@ -357,28 +351,28 @@ export default function Layout() {
   )
 
   return (
-    <div className="flex min-h-screen bg-[#050814]">
+    <div className="flex min-h-screen bg-black text-white">
       {/* Desktop Sidebar */}
       <aside className="w-56 flex-shrink-0 hidden md:flex flex-col fixed inset-y-0 left-0 z-30">
         {renderSidebarContent(false)}
       </aside>
 
       {/* Mobile Header Bar */}
-      <header className="flex md:hidden items-center justify-between px-4 py-3 bg-[#070b14]/90 backdrop-blur-xl border-b border-cyan-900/30 fixed top-0 inset-x-0 z-40">
+      <header className="flex md:hidden items-center justify-between px-4 py-3 bg-black border-b border-neutral-800 fixed top-0 inset-x-0 z-40">
         <div className="flex items-center gap-2">
-          <Cpu className="w-5 h-5 text-cyan-400" />
-          <span className="font-black text-cyan-400 text-xs tracking-widest">ASHFIR</span>
+          <Cpu className="w-5 h-5 text-white" />
+          <span className="font-black text-white text-xs tracking-widest">ASHFIR</span>
         </div>
         <div className="flex items-center gap-3">
           {onlineCount > 0 && (
             <div className="flex items-center gap-1 bg-emerald-500/10 border border-emerald-500/20 rounded px-1.5 py-0.5">
-              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[8px] text-emerald-400 font-mono font-bold">{onlineCount} ON</span>
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 " />
+              <span className="text-[8px] text-white font-mono font-bold">{onlineCount} ON</span>
             </div>
           )}
           <button 
             onClick={() => setMenuOpen(!menuOpen)}
-            className="p-1.5 rounded-lg border border-cyan-900/30 text-cyan-400 active:bg-cyan-500/10 transition-colors"
+            className="p-1.5 rounded-lg border border-cyan-900/30 text-white active:bg-cyan-500/10 transition-colors"
           >
             <span className="text-sm font-mono font-bold">MENU</span>
           </button>
@@ -400,7 +394,7 @@ export default function Layout() {
       )}
 
       {/* Mobile Bottom Tab Bar */}
-      <nav className="flex md:hidden justify-around items-center fixed bottom-0 inset-x-0 h-14 bg-[#070b14]/95 backdrop-blur-xl border-t border-cyan-900/30 z-40 px-2 select-none">
+      <nav className="flex md:hidden justify-around items-center fixed bottom-0 inset-x-0 h-14 bg-black border-t border-neutral-800 z-40 px-2 select-none">
         {[
           { to: '/dashboard', icon: LayoutDashboard, label: 'Panel' },
           { to: '/files',     icon: FolderOpen,      label: 'Dosya' },
@@ -412,7 +406,7 @@ export default function Layout() {
             to={to}
             className={({ isActive }) =>
               `flex flex-col items-center justify-center flex-1 py-1 text-[9px] font-mono font-bold uppercase transition-colors ` +
-              (isActive ? 'text-cyan-400' : 'text-cyan-700')
+              (isActive ? 'text-white' : 'text-cyan-700')
             }
           >
             <Icon className="w-4 h-4 mb-0.5" />
@@ -424,7 +418,7 @@ export default function Layout() {
       {/* Main Content Layout Wrapper */}
       <div className="flex-1 md:ml-56 min-h-screen overflow-x-hidden pt-14 md:pt-0 pb-14 md:pb-0 relative flex flex-col">
         {/* Subtle grid background */}
-        <div className="fixed inset-0 md:ml-56 pointer-events-none grid-bg opacity-30 z-0" />
+        
         <main className="flex-1 relative z-10 flex flex-col w-full">
           <Outlet />
         </main>

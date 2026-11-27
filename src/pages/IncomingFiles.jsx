@@ -52,11 +52,11 @@ function getFileColor(name) {
   const codeExts = ['py', 'js', 'ts', 'jsx', 'tsx', 'html', 'css', 'json', 'sql', 'sh', 'bat']
   const docExts = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt', 'csv']
 
-  if (imgExts.includes(ext)) return 'text-emerald-400 bg-emerald-500/5 border-emerald-500/10'
+  if (imgExts.includes(ext)) return 'text-white bg-white/5 border-emerald-500/10'
   if (vidExts.includes(ext)) return 'text-purple-400 bg-purple-500/5 border-purple-500/10'
   if (audExts.includes(ext)) return 'text-pink-400 bg-pink-500/5 border-pink-500/10'
   if (arcExts.includes(ext)) return 'text-orange-400 bg-orange-500/5 border-orange-500/10'
-  if (codeExts.includes(ext)) return 'text-cyan-400 bg-cyan-500/5 border-cyan-500/10'
+  if (codeExts.includes(ext)) return 'text-white bg-cyan-500/5 border-cyan-500/10'
   if (docExts.includes(ext)) return 'text-blue-400 bg-blue-500/5 border-blue-500/10'
   return 'text-slate-400 bg-slate-500/5 border-slate-500/10'
 }
@@ -503,13 +503,13 @@ export default function IncomingFiles() {
     <div className="p-6 md:p-8 max-w-[1600px] mx-auto min-h-[calc(100vh-4rem)] flex flex-col relative z-10" id="incoming_files_view">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 animate-fade-in">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 ">
         <div>
-          <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400 tracking-widest flex items-center gap-3 drop-shadow-[0_0_10px_rgba(6,182,212,0.3)]">
-            <Layers className="w-6 h-6 text-cyan-400" />
+          <h1 className="text-2xl font-black text-white tracking-widest flex items-center gap-3 drop-shadow-[0_0_10px_rgba(6,182,212,0.3)]">
+            <Layers className="w-6 h-6 text-white" />
             GELEN DOSYALAR
           </h1>
-          <p className="text-[10px] font-mono text-cyan-600 uppercase tracking-[0.2em] mt-1">
+          <p className="text-[10px] font-mono text-neutral-400 uppercase tracking-[0.2em] mt-1">
             Yedeklenen Arşivlerin İçindeki Ayıklanmış Dosya Listesi
           </p>
         </div>
@@ -518,78 +518,78 @@ export default function IncomingFiles() {
           disabled={loading || autoIndexing}
           className="btn-ghost flex items-center gap-2 self-end sm:self-auto"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading || autoIndexing ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${loading || autoIndexing ? '' : ''}`} />
           YENİLE
         </button>
       </div>
 
       {/* Auto Indexing Banner */}
       {autoIndexingProgress && (
-        <div className="mb-6 p-4 rounded-xl border border-emerald-500/30 bg-emerald-950/20 backdrop-blur-md flex items-center justify-between animate-fade-in font-mono text-xs text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+        <div className="mb-6 p-4 rounded-xl border border-neutral-700 bg-emerald-950/20  flex items-center justify-between  font-mono text-xs text-white shadow-[0_0_15px_rgba(16,185,129,0.1)]">
           <div className="flex items-center gap-3">
-            <RefreshCw className="w-4 h-4 animate-spin text-emerald-400" />
+            <RefreshCw className="w-4 h-4  text-white" />
             <span>
               <strong>OTOMATİK İNDEKSLEME:</strong> [{autoIndexingProgress.current}/{autoIndexingProgress.total}] "{autoIndexingProgress.name}" şifresi çözülüyor ve içerik dizinleniyor...
             </span>
           </div>
-          <span className="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[9px] uppercase tracking-widest px-2.5 py-1">
+          <span className="badge bg-neutral-800 text-white border border-white/40 text-[9px] uppercase tracking-widest px-2.5 py-1">
             OTOMATİK ÇÖZÜM
           </span>
         </div>
       )}
 
       {/* Stats Summary Panel */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 animate-slide-up" style={{ animationDelay: '50ms' }}>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 " style={{ animationDelay: '50ms' }}>
         
         {/* Stat card 1 */}
-        <div className="card p-4 flex items-center justify-between border-cyan-500/10 hover:border-cyan-500/30 transition-all duration-300">
+        <div className="card p-4 flex items-center justify-between border-cyan-500/10 hover:border-neutral-700  duration-300">
           <div>
-            <p className="text-[9px] font-mono font-bold text-cyan-600 uppercase tracking-widest">TOPLAM DOSYA</p>
+            <p className="text-[9px] font-mono font-bold text-neutral-400 uppercase tracking-widest">TOPLAM DOSYA</p>
             <p className="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300 tabular-nums">
               {allExtractedFiles.length.toLocaleString()}
             </p>
           </div>
-          <div className="w-8 h-8 rounded-lg bg-cyan-950/40 border border-cyan-500/20 flex items-center justify-center">
-            <File className="w-4 h-4 text-cyan-400" />
+          <div className="w-8 h-8 rounded-lg bg-neutral-950 border border-neutral-800 flex items-center justify-center">
+            <File className="w-4 h-4 text-white" />
           </div>
         </div>
 
         {/* Stat card 2 */}
-        <div className="card p-4 flex items-center justify-between border-cyan-500/10 hover:border-cyan-500/30 transition-all duration-300">
+        <div className="card p-4 flex items-center justify-between border-cyan-500/10 hover:border-neutral-700  duration-300">
           <div>
-            <p className="text-[9px] font-mono font-bold text-cyan-600 uppercase tracking-widest">SINAV ADAYI</p>
+            <p className="text-[9px] font-mono font-bold text-neutral-400 uppercase tracking-widest">SINAV ADAYI</p>
             <p className="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300 tabular-nums">
               {examCandidateCount.toLocaleString()}
             </p>
           </div>
-          <div className="w-8 h-8 rounded-lg bg-cyan-950/40 border border-cyan-500/20 flex items-center justify-center">
-            <ClipboardList className="w-4 h-4 text-cyan-400" />
+          <div className="w-8 h-8 rounded-lg bg-neutral-950 border border-neutral-800 flex items-center justify-center">
+            <ClipboardList className="w-4 h-4 text-white" />
           </div>
         </div>
 
         {/* Stat card 3 */}
-        <div className="card p-4 flex items-center justify-between border-cyan-500/10 hover:border-cyan-500/30 transition-all duration-300">
+        <div className="card p-4 flex items-center justify-between border-cyan-500/10 hover:border-neutral-700  duration-300">
           <div>
-            <p className="text-[9px] font-mono font-bold text-cyan-600 uppercase tracking-widest">İNDEKS DURUMU</p>
+            <p className="text-[9px] font-mono font-bold text-neutral-400 uppercase tracking-widest">İNDEKS DURUMU</p>
             <p className="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300 tabular-nums">
               {zips.length - unindexedZips.length} / {zips.length}
             </p>
           </div>
-          <div className="w-8 h-8 rounded-lg bg-cyan-950/40 border border-cyan-500/20 flex items-center justify-center">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+          <div className="w-8 h-8 rounded-lg bg-neutral-950 border border-neutral-800 flex items-center justify-center">
+            <CheckCircle2 className="w-4 h-4 text-white" />
           </div>
         </div>
 
         {/* Stat card 4 */}
-        <div className="card p-4 flex items-center justify-between border-cyan-500/10 hover:border-cyan-500/30 transition-all duration-300">
+        <div className="card p-4 flex items-center justify-between border-cyan-500/10 hover:border-neutral-700  duration-300">
           <div>
-            <p className="text-[9px] font-mono font-bold text-cyan-600 uppercase tracking-widest">FİLTRELİ BOYUT</p>
+            <p className="text-[9px] font-mono font-bold text-neutral-400 uppercase tracking-widest">FİLTRELİ BOYUT</p>
             <p className="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300 tabular-nums">
               {totalExtractedSizeHuman}
             </p>
           </div>
-          <div className="w-8 h-8 rounded-lg bg-cyan-950/40 border border-cyan-500/20 flex items-center justify-center">
-            <HardDrive className="w-4 h-4 text-cyan-400" />
+          <div className="w-8 h-8 rounded-lg bg-neutral-950 border border-neutral-800 flex items-center justify-center">
+            <HardDrive className="w-4 h-4 text-white" />
           </div>
         </div>
 
@@ -599,21 +599,21 @@ export default function IncomingFiles() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start flex-1 min-h-0">
         
         {/* Main List Column (Left) */}
-        <div className="lg:col-span-3 flex flex-col h-full space-y-4 animate-slide-up" style={{ animationDelay: '100ms' }}>
+        <div className="lg:col-span-3 flex flex-col h-full space-y-4 " style={{ animationDelay: '100ms' }}>
           
           {/* Filtering Tools Card */}
-          <div className="card p-4 border-cyan-500/10 bg-[#0b1221]/70 backdrop-blur-md">
+          <div className="card p-4 border-cyan-500/10 bg-[#0a0a0a]/70 ">
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-3">
               
               {/* Search Bar */}
               <div className="relative sm:col-span-2 xl:col-span-2">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-cyan-800/60" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-neutral-600/60" />
                 <input
                   type="text"
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                   placeholder="2. dönem 2. yazılı, 10. sınıf..."
-                  className="w-full bg-[#050810] border border-cyan-900/40 focus:border-cyan-500/40 rounded-lg pl-9 pr-3 py-2 text-xs text-cyan-100 placeholder-cyan-800/40 outline-none transition-all font-mono"
+                  className="w-full bg-[#050810] border border-neutral-800 focus:border-white/40 rounded-lg pl-9 pr-3 py-2 text-xs text-white placeholder-cyan-800/40 outline-none  font-mono"
                 />
               </div>
 
@@ -621,7 +621,7 @@ export default function IncomingFiles() {
               <select
                 value={selectedGrade}
                 onChange={e => setSelectedGrade(e.target.value)}
-                className="bg-[#050810] border border-cyan-900/40 focus:border-cyan-500/40 rounded-lg px-3 py-2 text-xs text-cyan-200 outline-none transition-all font-mono cursor-pointer"
+                className="bg-[#050810] border border-neutral-800 focus:border-white/40 rounded-lg px-3 py-2 text-xs text-white outline-none  font-mono cursor-pointer"
               >
                 <option value="all">TÜM SINIFLAR</option>
                 {GRADE_FILTERS.map(grade => (
@@ -633,7 +633,7 @@ export default function IncomingFiles() {
               <select
                 value={selectedTerm}
                 onChange={e => setSelectedTerm(e.target.value)}
-                className="bg-[#050810] border border-cyan-900/40 focus:border-cyan-500/40 rounded-lg px-3 py-2 text-xs text-cyan-200 outline-none transition-all font-mono cursor-pointer"
+                className="bg-[#050810] border border-neutral-800 focus:border-white/40 rounded-lg px-3 py-2 text-xs text-white outline-none  font-mono cursor-pointer"
               >
                 <option value="all">TÜM DÖNEMLER</option>
                 {TERM_FILTERS.map(term => (
@@ -645,7 +645,7 @@ export default function IncomingFiles() {
               <select
                 value={selectedWritten}
                 onChange={e => setSelectedWritten(e.target.value)}
-                className="bg-[#050810] border border-cyan-900/40 focus:border-cyan-500/40 rounded-lg px-3 py-2 text-xs text-cyan-200 outline-none transition-all font-mono cursor-pointer"
+                className="bg-[#050810] border border-neutral-800 focus:border-white/40 rounded-lg px-3 py-2 text-xs text-white outline-none  font-mono cursor-pointer"
               >
                 <option value="all">TÜM YAZILILAR</option>
                 {WRITTEN_FILTERS.map(written => (
@@ -657,7 +657,7 @@ export default function IncomingFiles() {
               <select
                 value={selectedExt}
                 onChange={e => setSelectedExt(e.target.value)}
-                className="bg-[#050810] border border-cyan-900/40 focus:border-cyan-500/40 rounded-lg px-3 py-2 text-xs text-cyan-200 outline-none transition-all font-mono cursor-pointer"
+                className="bg-[#050810] border border-neutral-800 focus:border-white/40 rounded-lg px-3 py-2 text-xs text-white outline-none  font-mono cursor-pointer"
               >
                 <option value="all">TÜM UZANTILAR ({uniqueExtensions.length})</option>
                 {uniqueExtensions.map(ext => (
@@ -669,7 +669,7 @@ export default function IncomingFiles() {
               <select
                 value={selectedNode}
                 onChange={e => setSelectedNode(e.target.value)}
-                className="bg-[#050810] border border-cyan-900/40 focus:border-cyan-500/40 rounded-lg px-3 py-2 text-xs text-cyan-200 outline-none transition-all font-mono cursor-pointer"
+                className="bg-[#050810] border border-neutral-800 focus:border-white/40 rounded-lg px-3 py-2 text-xs text-white outline-none  font-mono cursor-pointer"
               >
                 <option value="all">TÜM DÜĞÜMLER ({uniqueNodes.length})</option>
                 {uniqueNodes.map(node => (
@@ -681,7 +681,7 @@ export default function IncomingFiles() {
               <select
                 value={selectedZip}
                 onChange={e => setSelectedZip(e.target.value)}
-                className="bg-[#050810] border border-cyan-900/40 focus:border-cyan-500/40 rounded-lg px-3 py-2 text-xs text-cyan-200 outline-none transition-all font-mono cursor-pointer sm:col-span-2 xl:col-span-2"
+                className="bg-[#050810] border border-neutral-800 focus:border-white/40 rounded-lg px-3 py-2 text-xs text-white outline-none  font-mono cursor-pointer sm:col-span-2 xl:col-span-2"
               >
                 <option value="all">TÜM ARŞİVLER ({uniqueZips.length})</option>
                 {uniqueZips.map(zName => (
@@ -692,10 +692,10 @@ export default function IncomingFiles() {
               <button
                 type="button"
                 onClick={() => setExamOnly(v => !v)}
-                className={`rounded-lg border px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider transition-all inline-flex items-center justify-center gap-2 ${
+                className={`rounded-lg border px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider  inline-flex items-center justify-center gap-2 ${
                   examOnly
-                    ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
-                    : 'bg-[#050810] border-cyan-900/40 text-cyan-500/70 hover:border-cyan-500/40 hover:text-cyan-300'
+                    ? 'bg-neutral-900 border-emerald-500/35 text-white'
+                    : 'bg-[#050810] border-neutral-800 text-neutral-300/70 hover:border-white/40 hover:text-white'
                 }`}
               >
                 <Filter className="w-3.5 h-3.5" />
@@ -706,7 +706,7 @@ export default function IncomingFiles() {
                 type="button"
                 onClick={resetFilters}
                 disabled={!hasActiveFilters}
-                className="rounded-lg border border-cyan-900/40 bg-[#050810] px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider text-cyan-500/70 transition-all inline-flex items-center justify-center gap-2 hover:border-cyan-500/40 hover:text-cyan-300 disabled:opacity-35 disabled:hover:border-cyan-900/40 disabled:hover:text-cyan-500/70"
+                className="rounded-lg border border-neutral-800 bg-[#050810] px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider text-neutral-300/70  inline-flex items-center justify-center gap-2 hover:border-white/40 hover:text-white disabled:opacity-35 disabled:hover:border-neutral-800 disabled:hover:text-neutral-300/70"
               >
                 <X className="w-3.5 h-3.5" />
                 SIFIRLA
@@ -720,18 +720,18 @@ export default function IncomingFiles() {
                   key={item}
                   type="button"
                   onClick={() => setSearch(item)}
-                  className={`px-2.5 py-1 rounded-md border text-[10px] font-mono font-bold uppercase tracking-wide transition-all ${
+                  className={`px-2.5 py-1 rounded-md border text-[10px] font-mono font-bold uppercase tracking-wide  ${
                     normalizeSearchText(search) === normalizeSearchText(item)
-                      ? 'bg-cyan-500/15 border-cyan-500/35 text-cyan-300'
-                      : 'bg-[#050810] border-cyan-900/35 text-cyan-600 hover:text-cyan-300 hover:border-cyan-500/35'
+                      ? 'bg-white/10 border-cyan-500/35 text-white'
+                      : 'bg-[#050810] border-cyan-900/35 text-neutral-400 hover:text-white hover:border-cyan-500/35'
                   }`}
                 >
                   {item}
                 </button>
               ))}
-              <div className="ml-auto inline-flex items-center gap-2 rounded-md border border-cyan-900/30 bg-[#050810]/80 px-2.5 py-1 text-[10px] font-mono text-cyan-600">
-                <GraduationCap className="w-3.5 h-3.5 text-cyan-500" />
-                <span className="text-cyan-300 font-bold">{filteredFiles.length.toLocaleString()}</span>
+              <div className="ml-auto inline-flex items-center gap-2 rounded-md border border-neutral-800 bg-[#050810]/80 px-2.5 py-1 text-[10px] font-mono text-neutral-400">
+                <GraduationCap className="w-3.5 h-3.5 text-neutral-300" />
+                <span className="text-white font-bold">{filteredFiles.length.toLocaleString()}</span>
                 <span>SONUÇ</span>
               </div>
             </div>
@@ -740,15 +740,15 @@ export default function IncomingFiles() {
           {/* Table Container Card */}
           <div className="card border-cyan-500/10 bg-[#050810] flex-1 overflow-auto rounded-xl shadow-2xl relative min-h-[400px]">
             {loading ? (
-              <div className="flex flex-col items-center justify-center py-24 text-cyan-600/50">
-                <RefreshCw className="w-8 h-8 animate-spin mb-3 text-cyan-500" />
+              <div className="flex flex-col items-center justify-center py-24 text-neutral-400/50">
+                <RefreshCw className="w-8 h-8  mb-3 text-neutral-300" />
                 <span className="text-xs font-mono tracking-widest uppercase">Dosya verileri yükleniyor...</span>
               </div>
             ) : filteredFiles.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-24 text-cyan-700/50">
+              <div className="flex flex-col items-center justify-center py-24 text-neutral-500/50">
                 <PackageOpen className="w-16 h-16 mb-4 text-cyan-900/55" />
-                <h3 className="font-mono tracking-wider uppercase mb-1 text-cyan-500 text-sm font-bold">Veri Bulunamadı</h3>
-                <p className="text-[10px] max-w-md text-center text-cyan-700/80 px-4">
+                <h3 className="font-mono tracking-wider uppercase mb-1 text-neutral-300 text-sm font-bold">Veri Bulunamadı</h3>
+                <p className="text-[10px] max-w-md text-center text-neutral-500/80 px-4">
                   {hasActiveFilters
                     ? 'Seçilen filtrelere uyan hiçbir ayıklanmış dosya bulunamadı. Filtreleri sıfırlamayı deneyin.'
                     : 'Henüz hiçbir arşiv çözümlenip sisteme işlenmemiş veya gelen zip dosyası yok. Yan panelden eski zipleri çözebilirsin.'}
@@ -757,13 +757,13 @@ export default function IncomingFiles() {
             ) : (
               <table className="w-full text-xs text-left">
                 <thead>
-                  <tr className="border-b border-cyan-900/40 bg-[#070b14]/70 sticky top-0 z-10 backdrop-blur-md">
-                    <th className="px-4 py-3 font-mono font-bold text-cyan-600 uppercase tracking-widest text-[9px]">Dosya Adı</th>
-                    <th className="px-4 py-3 font-mono font-bold text-cyan-600 uppercase tracking-widest text-[9px] hidden md:table-cell">Orijinal Yol</th>
-                    <th className="px-4 py-3 font-mono font-bold text-cyan-600 uppercase tracking-widest text-[9px] hidden lg:table-cell">Ait Olduğu Zip</th>
-                    <th className="px-4 py-3 font-mono font-bold text-cyan-600 uppercase tracking-widest text-[9px]">Boyut</th>
-                    <th className="px-4 py-3 font-mono font-bold text-cyan-600 uppercase tracking-widest text-[9px] hidden sm:table-cell">Cihaz</th>
-                    <th className="px-4 py-3 font-mono font-bold text-cyan-600 uppercase tracking-widest text-[9px] hidden lg:table-cell">Tarih</th>
+                  <tr className="border-b border-neutral-800 bg-neutral-950/70 sticky top-0 z-10 ">
+                    <th className="px-4 py-3 font-mono font-bold text-neutral-400 uppercase tracking-widest text-[9px]">Dosya Adı</th>
+                    <th className="px-4 py-3 font-mono font-bold text-neutral-400 uppercase tracking-widest text-[9px] hidden md:table-cell">Orijinal Yol</th>
+                    <th className="px-4 py-3 font-mono font-bold text-neutral-400 uppercase tracking-widest text-[9px] hidden lg:table-cell">Ait Olduğu Zip</th>
+                    <th className="px-4 py-3 font-mono font-bold text-neutral-400 uppercase tracking-widest text-[9px]">Boyut</th>
+                    <th className="px-4 py-3 font-mono font-bold text-neutral-400 uppercase tracking-widest text-[9px] hidden sm:table-cell">Cihaz</th>
+                    <th className="px-4 py-3 font-mono font-bold text-neutral-400 uppercase tracking-widest text-[9px] hidden lg:table-cell">Tarih</th>
                     <th className="px-4 py-3 text-right"></th>
                   </tr>
                 </thead>
@@ -779,7 +779,7 @@ export default function IncomingFiles() {
                     return (
                       <tr 
                         key={f.id} 
-                        className="hover:bg-cyan-500/[0.02] transition-colors border-b border-cyan-950/10 group font-mono text-[11px]"
+                        className="hover:bg-cyan-500/[0.02]  border-b border-cyan-950/10 group font-mono text-[11px]"
                       >
                         
                         {/* Name */}
@@ -789,7 +789,7 @@ export default function IncomingFiles() {
                               {getFileIcon(f.name)}
                             </div>
                             <div className="min-w-0">
-                              <span className="block font-bold text-cyan-100 truncate max-w-[180px] sm:max-w-[240px]" title={f.name}>
+                              <span className="block font-bold text-white truncate max-w-[180px] sm:max-w-[240px]" title={f.name}>
                                 {f.name}
                               </span>
                               {examTags.length > 0 && (
@@ -797,7 +797,7 @@ export default function IncomingFiles() {
                                   {examTags.map(tag => (
                                     <span
                                       key={`${f.id}-${tag}`}
-                                      className="rounded border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-emerald-300"
+                                      className="rounded border border-emerald-500/20 bg-neutral-900 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-white"
                                     >
                                       {tag}
                                     </span>
@@ -809,12 +809,12 @@ export default function IncomingFiles() {
                         </td>
 
                         {/* Original Path */}
-                        <td className="px-4 py-2.5 text-cyan-600/80 max-w-[200px] truncate hidden md:table-cell" title={f.original_path}>
+                        <td className="px-4 py-2.5 text-neutral-400/80 max-w-[200px] truncate hidden md:table-cell" title={f.original_path}>
                           {f.original_path}
                         </td>
 
                         {/* Zip name */}
-                        <td className="px-4 py-2.5 text-cyan-700 max-w-[150px] truncate hidden lg:table-cell" title={f.zip_name}>
+                        <td className="px-4 py-2.5 text-neutral-500 max-w-[150px] truncate hidden lg:table-cell" title={f.zip_name}>
                           <span className="inline-flex items-center gap-1">
                             <Archive className="w-3 h-3 text-amber-500/70" />
                             {f.zip_name}
@@ -822,11 +822,11 @@ export default function IncomingFiles() {
                         </td>
 
                         {/* Size */}
-                        <td className="px-4 py-2.5 text-cyan-400/90 whitespace-nowrap">{f.size_human}</td>
+                        <td className="px-4 py-2.5 text-white/90 whitespace-nowrap">{f.size_human}</td>
 
                         {/* Node */}
                         <td className="px-4 py-2.5 hidden sm:table-cell">
-                          <span className="badge bg-cyan-950 border border-cyan-500/20 text-cyan-400 text-[9px] uppercase">
+                          <span className="badge bg-cyan-950 border border-neutral-800 text-white text-[9px] uppercase">
                             {f.machine}
                           </span>
                         </td>
@@ -844,10 +844,10 @@ export default function IncomingFiles() {
                           <button
                             onClick={() => handleDownloadSingle(f)}
                             disabled={!!downloadingFileId}
-                            className={`p-1.5 rounded-lg border text-[10px] font-bold uppercase transition-all tracking-wider inline-flex items-center gap-1 bg-cyan-500/10 text-cyan-400 border-cyan-500/20 hover:bg-cyan-500/20 hover:border-cyan-500/40 disabled:opacity-40 disabled:hover:bg-cyan-500/10`}
+                            className={`p-1.5 rounded-lg border text-[10px] font-bold uppercase  tracking-wider inline-flex items-center gap-1 bg-neutral-900 text-white border-neutral-800 hover:bg-white text-black hover:border-white/40 disabled:opacity-40 disabled:hover:bg-neutral-900`}
                             title="Sadece bu dosyayı çöz ve indir"
                           >
-                            <Download className={`w-3 h-3 ${isDownloading ? 'animate-bounce' : ''}`} />
+                            <Download className={`w-3 h-3 ${isDownloading ? '' : ''}`} />
                             {isDownloading ? 'ÇÖZÜLÜYOR...' : 'DOSYAYI İNDİR'}
                           </button>
                         </td>
@@ -862,25 +862,25 @@ export default function IncomingFiles() {
         </div>
 
         {/* Unindexed Zips Column (Right) */}
-        <div className="lg:col-span-1 animate-slide-up flex flex-col h-full space-y-4" style={{ animationDelay: '150ms' }}>
+        <div className="lg:col-span-1  flex flex-col h-full space-y-4" style={{ animationDelay: '150ms' }}>
           
-          <div className="card p-4 border-cyan-500/10 bg-[#0b1221]/70 backdrop-blur-md flex flex-col">
-            <h2 className="font-mono font-bold text-cyan-400 text-xs tracking-widest uppercase mb-3 flex items-center gap-2">
-              <PackageOpen className="w-4 h-4 text-cyan-400" />
+          <div className="card p-4 border-cyan-500/10 bg-[#0a0a0a]/70  flex flex-col">
+            <h2 className="font-mono font-bold text-white text-xs tracking-widest uppercase mb-3 flex items-center gap-2">
+              <PackageOpen className="w-4 h-4 text-white" />
               ÇÖZÜLMEMİŞ ARŞİVLER ({unindexedZips.length})
             </h2>
-            <p className="text-[10px] text-cyan-700/80 mb-4 leading-relaxed font-mono">
+            <p className="text-[10px] text-neutral-500/80 mb-4 leading-relaxed font-mono">
               Eski yedeklerin içindeki dosyalar Firestore'a kaydedilmemiştir. Aşağıdaki listeden çözdürmek istediğin yedeği seçip indeksleyebilirsin.
             </p>
 
             {loading ? (
               <div className="py-6 flex items-center justify-center">
-                <RefreshCw className="w-5 h-5 animate-spin text-cyan-500/50" />
+                <RefreshCw className="w-5 h-5  text-neutral-300/50" />
               </div>
             ) : unindexedZips.length === 0 ? (
-              <div className="p-4 rounded-lg bg-emerald-500/5 border border-emerald-500/20 text-center flex flex-col items-center justify-center py-6">
-                <CheckCircle2 className="w-6 h-6 text-emerald-400 mb-1" />
-                <span className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider">Tüm Arşivler Çözüldü</span>
+              <div className="p-4 rounded-lg bg-white/5 border border-emerald-500/20 text-center flex flex-col items-center justify-center py-6">
+                <CheckCircle2 className="w-6 h-6 text-white mb-1" />
+                <span className="text-[10px] font-mono text-white font-bold uppercase tracking-wider">Tüm Arşivler Çözüldü</span>
                 <span className="text-[9px] text-emerald-600 font-mono mt-1">Gelen tüm dosyalar listeleniyor.</span>
               </div>
             ) : (
@@ -890,22 +890,22 @@ export default function IncomingFiles() {
                   return (
                     <div 
                       key={z.id}
-                      className="p-3 bg-[#050810] border border-cyan-900/35 hover:border-cyan-500/30 rounded-lg transition-colors flex flex-col space-y-2 font-mono text-[10px]"
+                      className="p-3 bg-[#050810] border border-cyan-900/35 hover:border-neutral-700 rounded-lg  flex flex-col space-y-2 font-mono text-[10px]"
                     >
                       <div className="flex items-start justify-between gap-1.5">
                         <div className="min-w-0">
-                          <p className="font-bold text-cyan-200 truncate" title={z.name}>{z.name}</p>
-                          <p className="text-cyan-700 text-[9px] mt-0.5 uppercase tracking-wide">Makine: {z.machine}</p>
+                          <p className="font-bold text-white truncate" title={z.name}>{z.name}</p>
+                          <p className="text-neutral-500 text-[9px] mt-0.5 uppercase tracking-wide">Makine: {z.machine}</p>
                         </div>
-                        <span className="text-[9px] text-cyan-600 whitespace-nowrap">{z.size_human}</span>
+                        <span className="text-[9px] text-neutral-400 whitespace-nowrap">{z.size_human}</span>
                       </div>
                       
-                      <div className="flex items-center justify-between pt-1 border-t border-cyan-900/20">
+                      <div className="flex items-center justify-between pt-1 border-t border-neutral-900">
                         <span className="text-slate-600 text-[9px]">{timeAgo(z.backup_time)}</span>
                         <button
                           onClick={() => handleIndexZip(z)}
                           disabled={!!decryptingZipId}
-                          className="px-2.5 py-1 rounded bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 text-amber-400 hover:text-amber-300 font-bold uppercase tracking-wider transition-all disabled:opacity-40"
+                          className="px-2.5 py-1 rounded bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 text-amber-400 hover:text-amber-300 font-bold uppercase tracking-wider  disabled:opacity-40"
                         >
                           {isDecrypting ? 'Çözülüyor...' : 'Çöz & İndeksle'}
                         </button>
@@ -918,8 +918,8 @@ export default function IncomingFiles() {
           </div>
           
           {/* Quick Info card */}
-          <div className="card p-4 border-cyan-500/10 bg-[#0b1221]/50 backdrop-blur-md flex flex-col font-mono text-[9px] text-cyan-700 space-y-2">
-            <div className="flex items-center gap-1.5 text-cyan-500 font-bold">
+          <div className="card p-4 border-cyan-500/10 bg-[#0a0a0a]/50  flex flex-col font-mono text-[9px] text-neutral-500 space-y-2">
+            <div className="flex items-center gap-1.5 text-neutral-300 font-bold">
               <HelpCircle className="w-3.5 h-3.5" />
               <span>SİSTEM BİLGİSİ</span>
             </div>
@@ -937,8 +937,8 @@ export default function IncomingFiles() {
 
       {/* Toast Alert */}
       {toast && (
-        <div className="fixed bottom-6 right-6 bg-[#0b1221]/95 border border-cyan-500/30 rounded-xl px-5 py-3.5 text-xs 
-                        shadow-2xl shadow-cyan-500/10 z-50 text-cyan-200 backdrop-blur-lg font-mono animate-slide-up flex items-center gap-2">
+        <div className="fixed bottom-6 right-6 bg-[#0a0a0a]/95 border border-neutral-700 rounded-xl px-5 py-3.5 text-xs 
+                        shadow-2xl shadow-cyan-500/10 z-50 text-white backdrop-blur-lg font-mono  flex items-center gap-2">
           <div className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
           {toast}
         </div>

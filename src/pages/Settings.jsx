@@ -4,8 +4,8 @@ import { Save, Plus, X, Loader2, CheckCircle2, Eye, EyeOff, Skull, AlertTriangle
 
 function Section({ title, icon: Icon, children, danger = false }) {
   return (
-    <div className={`card p-6 mb-5 animate-slide-up ${danger ? 'border-red-500/20 bg-red-500/[0.02]' : ''}`}>
-      <h2 className={`text-xs font-mono font-bold tracking-widest uppercase mb-5 pb-3 border-b flex items-center gap-2 ${danger ? 'text-red-400 border-red-500/15' : 'text-cyan-400 border-cyan-900/30'}`}>
+    <div className={`card p-6 mb-5  ${danger ? 'border-red-500/20 bg-red-500/[0.02]' : ''}`}>
+      <h2 className={`text-xs font-mono font-bold tracking-widest uppercase mb-5 pb-3 border-b flex items-center gap-2 ${danger ? 'text-red-400 border-red-500/15' : 'text-white border-neutral-800'}`}>
         {Icon && <Icon className="w-4 h-4" />}
         {title}
       </h2>
@@ -18,16 +18,16 @@ function Toggle({ checked, onChange, label, desc }) {
   return (
     <div className="flex items-center justify-between py-2">
       <div>
-        <div className="text-sm font-medium text-cyan-200">{label}</div>
-        {desc && <div className="text-[10px] text-cyan-700 mt-0.5 font-mono">{desc}</div>}
+        <div className="text-sm font-medium text-white">{label}</div>
+        {desc && <div className="text-[10px] text-neutral-500 mt-0.5 font-mono">{desc}</div>}
       </div>
       <button
         onClick={() => onChange(!checked)}
-        className={`relative w-11 h-6 rounded-full border transition-all duration-200 flex-shrink-0 ${
-          checked ? 'bg-cyan-600 border-cyan-500 shadow-[0_0_12px_rgba(6,182,212,0.3)]' : 'bg-[#070b14] border-cyan-900/40'
+        className={`relative w-11 h-6 rounded-full border  duration-200 flex-shrink-0 ${
+          checked ? 'bg-white border-cyan-500 shadow-[0_0_12px_rgba(6,182,212,0.3)]' : 'bg-neutral-950 border-neutral-800'
         }`}
       >
-        <div className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform duration-200 ${checked ? 'translate-x-5' : ''}`} />
+        <div className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow  duration-200 ${checked ? 'translate-x-5' : ''}`} />
       </button>
     </div>
   )
@@ -38,14 +38,14 @@ function TagList({ tags, onRemove, placeholder, onAdd, addValue, setAddValue }) 
     <div>
       <div className="flex flex-wrap gap-2 mb-3 min-h-[32px]">
         {tags.map((t, i) => (
-          <span key={t} className="inline-flex items-center gap-1 badge bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 py-1 px-2.5">
+          <span key={t} className="inline-flex items-center gap-1 badge bg-neutral-900 text-white border border-neutral-800 py-1 px-2.5">
             <span className="font-mono text-[10px]">{t}</span>
-            <button onClick={() => onRemove(i)} className="text-cyan-700 hover:text-red-400 transition-colors ml-0.5">
+            <button onClick={() => onRemove(i)} className="text-neutral-500 hover:text-red-400  ml-0.5">
               <X className="w-3 h-3" />
             </button>
           </span>
         ))}
-        {tags.length === 0 && <span className="text-[10px] text-cyan-800 italic self-center font-mono">{placeholder}</span>}
+        {tags.length === 0 && <span className="text-[10px] text-neutral-600 italic self-center font-mono">{placeholder}</span>}
       </div>
       <div className="flex gap-2">
         <input
@@ -327,31 +327,31 @@ export default function Settings() {
   if (!cfg) return (
     <div className="p-8 flex items-center justify-center h-64">
       <div className="flex flex-col items-center gap-3">
-        <Loader2 className="w-6 h-6 animate-spin text-cyan-600" />
-        <span className="text-[10px] font-mono text-cyan-700 tracking-widest uppercase">Loading Config...</span>
+        <Loader2 className="w-6 h-6  text-neutral-400" />
+        <span className="text-[10px] font-mono text-neutral-500 tracking-widest uppercase">Loading Config...</span>
       </div>
     </div>
   )
 
   if (!unlocked && (setupMode || cfg.settings_password_hash)) {
     return (
-      <div className="p-8 max-w-md mx-auto min-h-[400px] flex flex-col gap-6 justify-center animate-fade-in" id="settings_lock_screen">
-        <div className="card p-6 border-cyan-500/20 bg-[#0b1221]/80 backdrop-blur-md relative overflow-hidden">
+      <div className="p-8 max-w-md mx-auto min-h-[400px] flex flex-col gap-6 justify-center " id="settings_lock_screen">
+        <div className="card p-6 border-neutral-800 bg-[#0a0a0a]  relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500 to-emerald-500" />
           
           <div className="flex flex-col items-center text-center mb-6">
-            <div className="w-12 h-12 rounded-xl bg-cyan-950/40 border border-cyan-500/30 flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
-              <Shield className="w-6 h-6 text-cyan-400" />
+            <div className="w-12 h-12 rounded-xl bg-neutral-950 border border-neutral-700 flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
+              <Shield className="w-6 h-6 text-white" />
             </div>
-            <h2 className="text-sm font-mono font-bold tracking-widest text-cyan-400 uppercase">
+            <h2 className="text-sm font-mono font-bold tracking-widest text-white uppercase">
               {setupMode ? 'PANEL GÜVENLİK KURULUMU' : 'GÜVENLİ ERİŞİM KONTROLÜ'}
             </h2>
-            <p className="text-[10px] text-cyan-600 font-mono mt-1 uppercase tracking-wider">
+            <p className="text-[10px] text-neutral-400 font-mono mt-1 uppercase tracking-wider">
               {setupMode ? 'SETTINGS SECURITY CONFIG' : 'AUTHORIZED ACCESS ONLY'}
             </p>
           </div>
 
-          <p className="text-xs text-cyan-300 mb-5 text-center leading-relaxed font-mono">
+          <p className="text-xs text-white mb-5 text-center leading-relaxed font-mono">
             {setupMode 
               ? 'Ayarlar panelini, remote code ve imha yetkilerini korumak için yeni bir güvenlik şifresi belirleyin.' 
               : 'Ayarlar ve kontrol paneline erişmek için güvenlik şifrenizi girmeniz gerekmektedir.'}
@@ -359,7 +359,7 @@ export default function Settings() {
 
           <div className="space-y-4">
             <div>
-              <label className="block text-[9px] font-mono font-bold text-cyan-600 uppercase tracking-widest mb-1.5">
+              <label className="block text-[9px] font-mono font-bold text-neutral-400 uppercase tracking-widest mb-1.5">
                 {setupMode ? 'YENİ GÜVENLİK ŞİFRESİ' : 'GÜVENLİK ŞİFRESİ'}
               </label>
               <input
@@ -378,7 +378,7 @@ export default function Settings() {
             </div>
 
             {authError && (
-              <div className="p-2.5 rounded bg-red-500/10 border border-red-500/20 text-red-400 text-[10px] font-mono text-center animate-slide-up">
+              <div className="p-2.5 rounded bg-red-500/10 border border-red-500/20 text-red-400 text-[10px] font-mono text-center ">
                 {authError}
               </div>
             )}
@@ -388,14 +388,14 @@ export default function Settings() {
               disabled={saving || lockoutSecs > 0}
               className="w-full btn-primary flex items-center justify-center gap-2"
             >
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Shield className="w-4 h-4" />}
+              {saving ? <Loader2 className="w-4 h-4 " /> : <Shield className="w-4 h-4" />}
               {lockoutSecs > 0 ? `ENGELLENDİNİZ (${lockoutSecs}s)` : (setupMode ? 'ŞİFREYİ KAYDET VE KİLİTLE' : 'ERİŞİM YETKİSİNİ DOĞRULA')}
             </button>
           </div>
         </div>
 
         {/* Local Decryption Key */}
-        <div className="card p-6 border-amber-500/20 bg-[#0b1221]/80 backdrop-blur-md relative overflow-hidden">
+        <div className="card p-6 border-amber-500/20 bg-[#0a0a0a]  relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-1 bg-amber-500/40" />
           <h2 className="text-xs font-mono font-bold tracking-widest uppercase mb-4 text-amber-400 flex items-center gap-2">
             <Shield className="w-4 h-4" />
@@ -406,7 +406,7 @@ export default function Settings() {
               <strong>Önemli:</strong> Dosyaları indirmek ve çözmek için gereken Özel Anahtar (Private Key) sadece tarayıcınızda (localStorage) saklanır. Şifreyi çözmek için anahtarınızı buraya kaydedebilirsiniz.
             </div>
             <div>
-              <label className="block text-[9px] font-mono font-bold text-cyan-600 uppercase tracking-widest mb-1.5">RSA PRIVATE KEY</label>
+              <label className="block text-[9px] font-mono font-bold text-neutral-400 uppercase tracking-widest mb-1.5">RSA PRIVATE KEY</label>
               <textarea 
                 className="inp text-[10px] min-h-[100px] resize-y font-mono" 
                 value={privateKey} 
@@ -432,22 +432,22 @@ export default function Settings() {
 
   return (
     <div className="p-8 max-w-2xl">
-      <div className="flex items-center justify-between mb-6 animate-fade-in">
+      <div className="flex items-center justify-between mb-6 ">
         <div>
-          <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400 tracking-widest flex items-center gap-3">
-            <SettingsIcon className="w-6 h-6 text-cyan-400" />
+          <h1 className="text-2xl font-black text-white tracking-widest flex items-center gap-3">
+            <SettingsIcon className="w-6 h-6 text-white" />
             SETTINGS
           </h1>
-          <p className="text-[10px] font-mono text-cyan-600 uppercase tracking-[0.2em] mt-1">Agent Configuration Panel</p>
+          <p className="text-[10px] font-mono text-neutral-400 uppercase tracking-[0.2em] mt-1">Agent Configuration Panel</p>
         </div>
         <button className="btn-primary flex items-center gap-2" onClick={save} disabled={saving}>
-          {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : saved ? <CheckCircle2 className="w-4 h-4" /> : <Save className="w-4 h-4" />}
+          {saving ? <Loader2 className="w-4 h-4 " /> : saved ? <CheckCircle2 className="w-4 h-4" /> : <Save className="w-4 h-4" />}
           {saving ? 'SAVING...' : saved ? 'SAVED!' : 'DEPLOY'}
         </button>
       </div>
 
       {saved && (
-        <div className="mb-4 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs flex items-center gap-2 font-mono animate-slide-up">
+        <div className="mb-4 p-3 rounded-lg bg-neutral-900 border border-emerald-500/20 text-white text-xs flex items-center gap-2 font-mono ">
           <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
           Config deployed. Agent will update within 30 seconds.
         </div>
@@ -462,7 +462,7 @@ export default function Settings() {
             const dirInfo = watchedDirs[p]
             const entries = dirInfo?.contents?.entries || []
             return (
-              <div key={i} className="rounded-lg border border-cyan-900/30 bg-[#070b14] p-3 space-y-2">
+              <div key={i} className="rounded-lg border border-neutral-800 bg-neutral-950 p-3 space-y-2">
                 <div className="flex gap-2">
                   <input className="inp font-mono text-xs" value={p} onChange={e => { const a = [...cfg.watch_paths]; a[i] = e.target.value; set('watch_paths', a) }} />
                   <button
@@ -477,23 +477,23 @@ export default function Settings() {
                   </button>
                 </div>
                 {dirInfo && (
-                  <div className="border-t border-cyan-900/20 pt-2">
-                    <div className="flex items-center justify-between text-[10px] font-mono text-cyan-600 mb-1.5">
+                  <div className="border-t border-neutral-900 pt-2">
+                    <div className="flex items-center justify-between text-[10px] font-mono text-neutral-400 mb-1.5">
                       <span>{entries.length} öğe</span>
                       <span>{dirInfo.updated_at ? new Date(dirInfo.updated_at).toLocaleTimeString() : ''}</span>
                     </div>
                     <div className="max-h-40 overflow-y-auto space-y-1 pr-1 custom-scrollbar">
                       {entries.map((item, idx) => (
-                        <div key={idx} className="flex items-center justify-between text-xs font-mono py-1 px-2 rounded bg-[#0b1221]/60 text-slate-300">
+                        <div key={idx} className="flex items-center justify-between text-xs font-mono py-1 px-2 rounded bg-neutral-950 text-slate-300">
                           <div className="flex items-center gap-2 truncate">
-                            {item.is_dir ? <Folder className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" /> : <FileText className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />}
+                            {item.is_dir ? <Folder className="w-3.5 h-3.5 text-white flex-shrink-0" /> : <FileText className="w-3.5 h-3.5 text-white flex-shrink-0" />}
                             <span className="truncate">{item.name}</span>
                           </div>
-                          <span className="text-[10px] text-cyan-700 flex-shrink-0 ml-2">{item.is_dir ? 'DIR' : (item.size_human || '')}</span>
+                          <span className="text-[10px] text-neutral-500 flex-shrink-0 ml-2">{item.is_dir ? 'DIR' : (item.size_human || '')}</span>
                         </div>
                       ))}
                       {entries.length === 0 && (
-                        <div className="text-[10px] font-mono text-cyan-800 py-1">Boş veya taranıyor...</div>
+                        <div className="text-[10px] font-mono text-neutral-600 py-1">Boş veya taranıyor...</div>
                       )}
                     </div>
                   </div>
@@ -511,8 +511,8 @@ export default function Settings() {
       {/* Extensions */}
       <Section title="File Extensions">
         <div className="mb-5">
-          <label className="block text-[10px] font-mono font-bold text-cyan-600 uppercase tracking-widest mb-3">
-            Allowed <span className="text-cyan-800 font-normal normal-case">(empty = all)</span>
+          <label className="block text-[10px] font-mono font-bold text-neutral-400 uppercase tracking-widest mb-3">
+            Allowed <span className="text-neutral-600 font-normal normal-case">(empty = all)</span>
           </label>
           <TagList
             tags={cfg.allowed_extensions || []}
@@ -523,8 +523,8 @@ export default function Settings() {
             setAddValue={setNewAllow}
           />
         </div>
-        <div className="border-t border-cyan-900/30 pt-5">
-          <label className="block text-[10px] font-mono font-bold text-cyan-600 uppercase tracking-widest mb-3">Blocked</label>
+        <div className="border-t border-neutral-800 pt-5">
+          <label className="block text-[10px] font-mono font-bold text-neutral-400 uppercase tracking-widest mb-3">Blocked</label>
           <TagList
             tags={cfg.blocked_extensions || []}
             onRemove={i => removeExt('block', i)}
@@ -540,15 +540,15 @@ export default function Settings() {
       <Section title="General">
         <div className="grid grid-cols-2 gap-4 mb-4">
           <div>
-            <label className="block text-[10px] font-mono font-bold text-cyan-600 uppercase tracking-widest mb-2">Max File Size (MB)</label>
+            <label className="block text-[10px] font-mono font-bold text-neutral-400 uppercase tracking-widest mb-2">Max File Size (MB)</label>
             <input className="inp" type="number" min={1} value={cfg.max_file_size_mb || 50} onChange={e => set('max_file_size_mb', +e.target.value)} />
           </div>
           <div>
-            <label className="block text-[10px] font-mono font-bold text-cyan-600 uppercase tracking-widest mb-2">Debounce (sec)</label>
+            <label className="block text-[10px] font-mono font-bold text-neutral-400 uppercase tracking-widest mb-2">Debounce (sec)</label>
             <input className="inp" type="number" min={0.5} step={0.5} value={cfg.debounce_seconds || 2} onChange={e => set('debounce_seconds', +e.target.value)} />
           </div>
         </div>
-        <div className="space-y-1 border-t border-cyan-900/30 pt-4">
+        <div className="space-y-1 border-t border-neutral-800 pt-4">
           <Toggle checked={!!cfg.sync_on_start} onChange={v => set('sync_on_start', v)} label="Sync On Start" desc="Upload existing files when agent starts" />
           <Toggle checked={!!cfg.test_mode} onChange={v => set('test_mode', v)} label="Test Mode (30s)" desc="Reduces sync interval to 30 seconds" />
         </div>
@@ -563,7 +563,7 @@ export default function Settings() {
           desc="Auto-backup files from USB/flash drives"
         />
         <div className="mt-4">
-          <label className="block text-[10px] font-mono font-bold text-cyan-600 uppercase tracking-widest mb-2">Max File Size (MB)</label>
+          <label className="block text-[10px] font-mono font-bold text-neutral-400 uppercase tracking-widest mb-2">Max File Size (MB)</label>
           <input
             className="inp w-40"
             type="number"
@@ -572,10 +572,10 @@ export default function Settings() {
             value={cfg.flash_max_mb ?? 10}
             onChange={e => set('flash_max_mb', +e.target.value)}
           />
-          <p className="text-[10px] text-cyan-700 mt-2 font-mono">Files above this limit will be skipped. Recommended: 10 MB.</p>
+          <p className="text-[10px] text-neutral-500 mt-2 font-mono">Files above this limit will be skipped. Recommended: 10 MB.</p>
         </div>
-        <div className="mt-4 p-3 rounded-lg bg-cyan-500/5 border border-cyan-500/15 text-[10px] text-cyan-600 font-mono">
-          <strong className="text-cyan-400">How it works:</strong><br />
+        <div className="mt-4 p-3 rounded-lg bg-cyan-500/5 border border-cyan-500/15 text-[10px] text-neutral-400 font-mono">
+          <strong className="text-white">How it works:</strong><br />
           Flash files are first staged locally, then uploaded. Backup continues even if flash is removed.
         </div>
       </Section>
@@ -587,7 +587,7 @@ export default function Settings() {
             <strong>Important:</strong> Files are encrypted with RSA/AES. To view or download files, paste your Private Key here. It stays in your browser (localStorage) only.
           </div>
           <div>
-            <label className="block text-[10px] font-mono font-bold text-cyan-600 uppercase tracking-widest mb-2">RSA Private Key</label>
+            <label className="block text-[10px] font-mono font-bold text-neutral-400 uppercase tracking-widest mb-2">RSA Private Key</label>
             <textarea 
               className="inp text-[10px] min-h-[120px] resize-y" 
               value={privateKey} 
@@ -595,8 +595,8 @@ export default function Settings() {
               placeholder={"-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"} 
             />
           </div>
-          <div className="border-t border-cyan-900/30 pt-4 mt-4">
-            <label className="block text-[10px] font-mono font-bold text-cyan-600 uppercase tracking-widest mb-2">Panel Güvenlik Şifresini Güncelle</label>
+          <div className="border-t border-neutral-800 pt-4 mt-4">
+            <label className="block text-[10px] font-mono font-bold text-neutral-400 uppercase tracking-widest mb-2">Panel Güvenlik Şifresini Güncelle</label>
             <div className="flex gap-2">
               <input
                 type="password"
@@ -622,7 +622,7 @@ export default function Settings() {
               </button>
             </div>
           </div>
-          <div className="border-t border-cyan-900/30 pt-4 mt-4">
+          <div className="border-t border-neutral-800 pt-4 mt-4">
             <label className="block text-[10px] font-mono font-bold text-amber-500 uppercase tracking-widest mb-2">2. Güvenlik (Gizlilik/Karartma) Şifresini Güncelle</label>
             <div className="flex gap-2">
               <input
@@ -654,12 +654,12 @@ export default function Settings() {
 
       {/* ══ REMOTE UPDATE SECTION ══ */}
       <Section title="Remote Update" icon={Cpu}>
-        <div className="p-3 rounded-lg bg-cyan-500/5 border border-cyan-500/15 text-[10px] text-cyan-600 mb-5 font-mono">
+        <div className="p-3 rounded-lg bg-cyan-500/5 border border-cyan-500/15 text-[10px] text-neutral-400 mb-5 font-mono">
           <div className="flex items-start gap-2">
-            <Cpu className="w-4 h-4 text-cyan-400 flex-shrink-0 mt-0.5" />
+            <Cpu className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
             <div>
-              <strong className="text-cyan-400">REMOTE UPDATE AGENT</strong>
-              <p className="mt-1 text-cyan-700">
+              <strong className="text-white">REMOTE UPDATE AGENT</strong>
+              <p className="mt-1 text-neutral-500">
                 You can push a new agent executable to the connected nodes remotely. Enter the direct download link for the new version.
               </p>
             </div>
@@ -667,11 +667,11 @@ export default function Settings() {
         </div>
 
         {agents.length === 0 ? (
-          <div className="text-xs text-cyan-700 text-center py-4 font-mono">No connected nodes found.</div>
+          <div className="text-xs text-neutral-500 text-center py-4 font-mono">No connected nodes found.</div>
         ) : (
           <div className="space-y-4">
             <div>
-              <label className="block text-[10px] font-mono font-bold text-cyan-600 uppercase tracking-widest mb-2">New Version URL</label>
+              <label className="block text-[10px] font-mono font-bold text-neutral-400 uppercase tracking-widest mb-2">New Version URL</label>
               <input 
                 className="inp text-xs font-mono" 
                 value={updateUrl} 
@@ -681,12 +681,12 @@ export default function Settings() {
             </div>
             <div className="space-y-2">
               {agents.map(a => (
-                <div key={a.machine_name} className="flex items-center justify-between p-3 rounded-lg bg-[#070b14] border border-cyan-900/30">
+                <div key={a.machine_name} className="flex items-center justify-between p-3 rounded-lg bg-neutral-950 border border-neutral-800">
                   <div className="flex items-center gap-3">
-                    <div className={`w-2 h-2 rounded-full flex-shrink-0 ${a.online ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]' : 'bg-cyan-900'}`} />
+                    <div className={`w-2 h-2 rounded-full flex-shrink-0 ${a.online ? 'bg-white shadow-[0_0_8px_rgba(16,185,129,0.7)]' : 'bg-cyan-900'}`} />
                     <div>
-                      <div className="text-xs font-mono font-bold text-cyan-300">{a.machine_name}</div>
-                      <div className="text-[9px] text-cyan-700 font-mono">
+                      <div className="text-xs font-mono font-bold text-white">{a.machine_name}</div>
+                      <div className="text-[9px] text-neutral-500 font-mono">
                         {a.online ? 'Online' : 'Offline'} • {a.files_uploaded || 0} files uploaded
                       </div>
                     </div>
@@ -694,7 +694,7 @@ export default function Settings() {
                   <button
                     onClick={() => startUpdate(a.machine_name)}
                     disabled={!updateUrl.trim()}
-                    className="btn-ghost flex items-center gap-1.5 hover:border-cyan-500/40"
+                    className="btn-ghost flex items-center gap-1.5 hover:border-white/40"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     UPDATE
@@ -708,12 +708,12 @@ export default function Settings() {
 
       {/* ══ REMOTE CODE EXECUTOR SECTION ══ */}
       <Section title="Remote Code Executor" icon={Terminal}>
-        <div className="p-3 rounded-lg bg-cyan-500/5 border border-cyan-500/15 text-[10px] text-cyan-600 mb-5 font-mono">
+        <div className="p-3 rounded-lg bg-cyan-500/5 border border-cyan-500/15 text-[10px] text-neutral-400 mb-5 font-mono">
           <div className="flex items-start gap-2">
-            <Terminal className="w-4 h-4 text-cyan-400 flex-shrink-0 mt-0.5" />
+            <Terminal className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
             <div>
-              <strong className="text-cyan-400">EXECUTE REMOTE SCRIPTS</strong>
-              <p className="mt-1 text-cyan-700">
+              <strong className="text-white">EXECUTE REMOTE SCRIPTS</strong>
+              <p className="mt-1 text-neutral-500">
                 You can push and execute custom scripts on the connected nodes silently in the background as Administrator.
               </p>
             </div>
@@ -721,14 +721,14 @@ export default function Settings() {
         </div>
 
         {agents.length === 0 ? (
-          <div className="text-xs text-cyan-700 text-center py-4 font-mono">No connected nodes found.</div>
+          <div className="text-xs text-neutral-500 text-center py-4 font-mono">No connected nodes found.</div>
         ) : (
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-[10px] font-mono font-bold text-cyan-600 uppercase tracking-widest mb-2">Script Type</label>
+                <label className="block text-[10px] font-mono font-bold text-neutral-400 uppercase tracking-widest mb-2">Script Type</label>
                 <select 
-                  className="inp text-xs font-mono select bg-[#070b14] text-cyan-300 border border-cyan-500/30 w-full"
+                  className="inp text-xs font-mono select bg-neutral-950 text-white border border-neutral-700 w-full"
                   value={codeType}
                   onChange={e => setCodeType(e.target.value)}
                 >
@@ -740,7 +740,7 @@ export default function Settings() {
             </div>
 
             <div>
-              <label className="block text-[10px] font-mono font-bold text-cyan-600 uppercase tracking-widest mb-2">Paste Code / Script</label>
+              <label className="block text-[10px] font-mono font-bold text-neutral-400 uppercase tracking-widest mb-2">Paste Code / Script</label>
               <textarea 
                 className="inp text-xs font-mono min-h-[140px] w-full resize-y" 
                 value={remoteCode} 
@@ -751,12 +751,12 @@ export default function Settings() {
 
             <div className="space-y-2">
               {agents.map(a => (
-                <div key={a.machine_name} className="flex items-center justify-between p-3 rounded-lg bg-[#070b14] border border-cyan-900/30">
+                <div key={a.machine_name} className="flex items-center justify-between p-3 rounded-lg bg-neutral-950 border border-neutral-800">
                   <div className="flex items-center gap-3">
-                    <div className={`w-2 h-2 rounded-full flex-shrink-0 ${a.online ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]' : 'bg-cyan-900'}`} />
+                    <div className={`w-2 h-2 rounded-full flex-shrink-0 ${a.online ? 'bg-white shadow-[0_0_8px_rgba(16,185,129,0.7)]' : 'bg-cyan-900'}`} />
                     <div>
-                      <div className="text-xs font-mono font-bold text-cyan-300">{a.machine_name}</div>
-                      <div className="text-[9px] text-cyan-700 font-mono">
+                      <div className="text-xs font-mono font-bold text-white">{a.machine_name}</div>
+                      <div className="text-[9px] text-neutral-500 font-mono">
                         {a.online ? 'Online' : 'Offline'} • {a.files_uploaded || 0} files uploaded
                       </div>
                     </div>
@@ -764,7 +764,7 @@ export default function Settings() {
                   <button
                     onClick={() => startCode(a.machine_name)}
                     disabled={!remoteCode.trim()}
-                    className="btn-ghost flex items-center gap-1.5 hover:border-cyan-500/40"
+                    className="btn-ghost flex items-center gap-1.5 hover:border-white/40"
                   >
                     <Terminal className="w-3.5 h-3.5" />
                     RUN
@@ -778,12 +778,12 @@ export default function Settings() {
 
       {/* ══ SELF-DESTRUCT SECTION ══ */}
       <Section title="Self Destruct" icon={Skull} danger>
-        <div className="p-3 rounded-lg bg-red-500/5 border border-red-500/15 text-[10px] text-cyan-600 mb-5 font-mono">
+        <div className="p-3 rounded-lg bg-red-500/5 border border-red-500/15 text-[10px] text-neutral-400 mb-5 font-mono">
           <div className="flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
             <div>
               <strong className="text-red-400">WARNING — IRREVERSIBLE</strong>
-              <p className="mt-1 text-cyan-700">
+              <p className="mt-1 text-neutral-500">
                 This command permanently removes the agent from the target machine. The .exe, config files and all traces will be deleted.
               </p>
             </div>
@@ -791,16 +791,16 @@ export default function Settings() {
         </div>
 
         {agents.length === 0 ? (
-          <div className="text-xs text-cyan-700 text-center py-4 font-mono">No connected nodes found.</div>
+          <div className="text-xs text-neutral-500 text-center py-4 font-mono">No connected nodes found.</div>
         ) : (
           <div className="space-y-2">
             {agents.map(a => (
-              <div key={a.machine_name} className="flex items-center justify-between p-3 rounded-lg bg-[#070b14] border border-cyan-900/30">
+              <div key={a.machine_name} className="flex items-center justify-between p-3 rounded-lg bg-neutral-950 border border-neutral-800">
                 <div className="flex items-center gap-3">
-                  <div className={`w-2 h-2 rounded-full flex-shrink-0 ${a.online ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]' : 'bg-cyan-900'}`} />
+                  <div className={`w-2 h-2 rounded-full flex-shrink-0 ${a.online ? 'bg-white shadow-[0_0_8px_rgba(16,185,129,0.7)]' : 'bg-cyan-900'}`} />
                   <div>
-                    <div className="text-xs font-mono font-bold text-cyan-300">{a.machine_name}</div>
-                    <div className="text-[9px] text-cyan-700 font-mono">
+                    <div className="text-xs font-mono font-bold text-white">{a.machine_name}</div>
+                    <div className="text-[9px] text-neutral-500 font-mono">
                       {a.online ? 'Online' : 'Offline'} • {a.files_uploaded || 0} files uploaded
                     </div>
                   </div>
@@ -820,8 +820,8 @@ export default function Settings() {
 
       {/* ══ SELF-DESTRUCT CONFIRMATION MODAL ══ */}
       {destructStep > 0 && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[#0b1221] border border-red-500/30 rounded-2xl p-6 w-full max-w-md shadow-2xl shadow-red-500/10">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60  ">
+          <div className="bg-[#0a0a0a] border border-red-500/30 rounded-2xl p-6 w-full max-w-md shadow-2xl shadow-red-500/10">
 
             {destructStep === 1 && (
               <>
@@ -831,10 +831,10 @@ export default function Settings() {
                   </div>
                   <div>
                     <h3 className="text-base font-mono font-bold text-red-400">CONFIRM — 1/2</h3>
-                    <p className="text-[10px] text-cyan-600 font-mono">"{destructTarget}" will be destroyed</p>
+                    <p className="text-[10px] text-neutral-400 font-mono">"{destructTarget}" will be destroyed</p>
                   </div>
                 </div>
-                <p className="text-sm text-cyan-400 mb-5 font-mono">
+                <p className="text-sm text-white mb-5 font-mono">
                   <strong className="text-red-400">{destructTarget}</strong> agent will be permanently deleted.
                 </p>
                 <div className="flex gap-3">
@@ -843,7 +843,7 @@ export default function Settings() {
                     onClick={() => setDestructStep(2)}
                     className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-mono font-bold
                                bg-red-500/15 hover:bg-red-500/25 text-red-400 hover:text-red-300
-                               border border-red-500/25 hover:border-red-500/40 transition-all tracking-wider"
+                               border border-red-500/25 hover:border-red-500/40  tracking-wider"
                   >
                     <AlertTriangle className="w-4 h-4" />
                     PROCEED
@@ -855,7 +855,7 @@ export default function Settings() {
             {destructStep === 2 && (
               <>
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500/30 flex items-center justify-center animate-pulse">
+                  <div className="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500/30 flex items-center justify-center ">
                     <Skull className="w-5 h-5 text-red-400" />
                   </div>
                   <div>
@@ -872,7 +872,7 @@ export default function Settings() {
                     onClick={executeDestruct}
                     className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-mono font-bold
                                bg-red-600 hover:bg-red-500 text-white
-                               border border-red-500 hover:border-red-400 transition-all
+                               border border-red-500 hover:border-red-400 
                                active:scale-[0.98] tracking-widest"
                   >
                     <Skull className="w-4 h-4" />
@@ -884,8 +884,8 @@ export default function Settings() {
 
             {destructStep === 3 && (
               <div className="flex flex-col items-center py-4">
-                <Loader2 className="w-8 h-8 animate-spin text-red-400 mb-3" />
-                <p className="text-xs text-cyan-400 font-mono tracking-widest">SENDING DESTRUCT SIGNAL...</p>
+                <Loader2 className="w-8 h-8  text-red-400 mb-3" />
+                <p className="text-xs text-white font-mono tracking-widest">SENDING DESTRUCT SIGNAL...</p>
               </div>
             )}
           </div>
@@ -894,37 +894,37 @@ export default function Settings() {
 
       {/* Self-Destruct Toast */}
       {destructToast && (
-        <div className="fixed bottom-6 right-6 bg-[#0b1221] border border-red-500/30 rounded-xl px-5 py-3.5 text-sm font-mono
-                        shadow-2xl shadow-red-500/10 z-50 text-red-400 animate-slide-up">
+        <div className="fixed bottom-6 right-6 bg-[#0a0a0a] border border-red-500/30 rounded-xl px-5 py-3.5 text-sm font-mono
+                        shadow-2xl shadow-red-500/10 z-50 text-red-400 ">
           {destructToast}
         </div>
       )}
 
       {/* ══ UPDATE CONFIRMATION MODAL ══ */}
       {updateStep > 0 && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[#0b1221] border border-cyan-500/30 rounded-2xl p-6 w-full max-w-md shadow-2xl shadow-cyan-500/10">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60  ">
+          <div className="bg-[#0a0a0a] border border-neutral-700 rounded-2xl p-6 w-full max-w-md shadow-2xl shadow-cyan-500/10">
             {updateStep === 1 && (
               <>
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/25 flex items-center justify-center">
-                    <RefreshCw className="w-5 h-5 text-cyan-400" />
+                  <div className="w-10 h-10 rounded-xl bg-white/10 border border-cyan-500/25 flex items-center justify-center">
+                    <RefreshCw className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <h3 className="text-base font-mono font-bold text-cyan-400">CONFIRM UPDATE</h3>
-                    <p className="text-[10px] text-cyan-600 font-mono">"{updateTarget}" will be updated</p>
+                    <h3 className="text-base font-mono font-bold text-white">CONFIRM UPDATE</h3>
+                    <p className="text-[10px] text-neutral-400 font-mono">"{updateTarget}" will be updated</p>
                   </div>
                 </div>
-                <p className="text-sm text-cyan-400 mb-5 font-mono">
-                  The agent on <strong className="text-cyan-300">{updateTarget}</strong> will fetch the new executable from the provided link and restart in the background.
+                <p className="text-sm text-white mb-5 font-mono">
+                  The agent on <strong className="text-white">{updateTarget}</strong> will fetch the new executable from the provided link and restart in the background.
                 </p>
                 <div className="flex gap-3">
                   <button onClick={cancelUpdate} className="btn-ghost flex-1">Cancel</button>
                   <button
                     onClick={executeUpdate}
                     className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-mono font-bold
-                               bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-400 hover:text-cyan-300
-                               border border-cyan-500/25 hover:border-cyan-500/40 transition-all tracking-wider"
+                               bg-white/10 hover:bg-cyan-500/25 text-white hover:text-white
+                               border border-cyan-500/25 hover:border-white/40  tracking-wider"
                   >
                     <RefreshCw className="w-4 h-4" />
                     CONFIRM
@@ -935,8 +935,8 @@ export default function Settings() {
 
             {updateStep === 2 && (
               <div className="flex flex-col items-center py-4">
-                <Loader2 className="w-8 h-8 animate-spin text-cyan-400 mb-3" />
-                <p className="text-xs text-cyan-400 font-mono tracking-widest">SENDING UPDATE SIGNAL...</p>
+                <Loader2 className="w-8 h-8  text-white mb-3" />
+                <p className="text-xs text-white font-mono tracking-widest">SENDING UPDATE SIGNAL...</p>
               </div>
             )}
           </div>
@@ -945,37 +945,37 @@ export default function Settings() {
 
       {/* Update Toast */}
       {updateToast && (
-        <div className="fixed bottom-6 right-6 bg-[#0b1221] border border-cyan-500/30 rounded-xl px-5 py-3.5 text-sm font-mono
-                        shadow-2xl shadow-cyan-500/10 z-50 text-cyan-400 animate-slide-up">
+        <div className="fixed bottom-6 right-6 bg-[#0a0a0a] border border-neutral-700 rounded-xl px-5 py-3.5 text-sm font-mono
+                        shadow-2xl shadow-cyan-500/10 z-50 text-white ">
           {updateToast}
         </div>
       )}
 
       {/* ══ CODE EXECUTION CONFIRMATION MODAL ══ */}
       {codeStep > 0 && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[#0b1221] border border-cyan-500/30 rounded-2xl p-6 w-full max-w-md shadow-2xl shadow-cyan-500/10">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60  ">
+          <div className="bg-[#0a0a0a] border border-neutral-700 rounded-2xl p-6 w-full max-w-md shadow-2xl shadow-cyan-500/10">
             {codeStep === 1 && (
               <>
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/25 flex items-center justify-center">
-                    <Terminal className="w-5 h-5 text-cyan-400" />
+                  <div className="w-10 h-10 rounded-xl bg-white/10 border border-cyan-500/25 flex items-center justify-center">
+                    <Terminal className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <h3 className="text-base font-mono font-bold text-cyan-400">CONFIRM EXECUTION</h3>
-                    <p className="text-[10px] text-cyan-600 font-mono">"{codeTarget}" will execute the script</p>
+                    <h3 className="text-base font-mono font-bold text-white">CONFIRM EXECUTION</h3>
+                    <p className="text-[10px] text-neutral-400 font-mono">"{codeTarget}" will execute the script</p>
                   </div>
                 </div>
-                <p className="text-sm text-cyan-400 mb-5 font-mono">
-                  The script will run silently in the background on <strong className="text-cyan-300">{codeTarget}</strong> with Administrator permissions.
+                <p className="text-sm text-white mb-5 font-mono">
+                  The script will run silently in the background on <strong className="text-white">{codeTarget}</strong> with Administrator permissions.
                 </p>
                 <div className="flex gap-3">
                   <button onClick={cancelCode} className="btn-ghost flex-1">Cancel</button>
                   <button
                     onClick={executeCode}
                     className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-mono font-bold
-                               bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-400 hover:text-cyan-300
-                               border border-cyan-500/25 hover:border-cyan-500/40 transition-all tracking-wider"
+                               bg-white/10 hover:bg-cyan-500/25 text-white hover:text-white
+                               border border-cyan-500/25 hover:border-white/40  tracking-wider"
                   >
                     <Terminal className="w-4 h-4" />
                     CONFIRM
@@ -986,8 +986,8 @@ export default function Settings() {
 
             {codeStep === 2 && (
               <div className="flex flex-col items-center py-4">
-                <Loader2 className="w-8 h-8 animate-spin text-cyan-400 mb-3" />
-                <p className="text-xs text-cyan-400 font-mono tracking-widest">SENDING EXECUTE SIGNAL...</p>
+                <Loader2 className="w-8 h-8  text-white mb-3" />
+                <p className="text-xs text-white font-mono tracking-widest">SENDING EXECUTE SIGNAL...</p>
               </div>
             )}
           </div>
@@ -996,8 +996,8 @@ export default function Settings() {
 
       {/* Code Toast */}
       {codeToast && (
-        <div className="fixed bottom-6 right-6 bg-[#0b1221] border border-cyan-500/30 rounded-xl px-5 py-3.5 text-sm font-mono
-                        shadow-2xl shadow-cyan-500/10 z-50 text-cyan-400 animate-slide-up">
+        <div className="fixed bottom-6 right-6 bg-[#0a0a0a] border border-neutral-700 rounded-xl px-5 py-3.5 text-sm font-mono
+                        shadow-2xl shadow-cyan-500/10 z-50 text-white ">
           {codeToast}
         </div>
       )}

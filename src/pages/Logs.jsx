@@ -3,12 +3,12 @@ import { api } from '../api'
 import { RefreshCw, Play, Pause, Terminal, ChevronRight, Lock, Unlock, Upload, Copy, Check, Search, ShieldCheck } from 'lucide-react'
 
 const LEVELS = {
-  success: 'text-emerald-400',
+  success: 'text-white',
   error:   'text-red-400',
   warn:    'text-amber-400',
   ai:      'text-purple-400',
-  skip:    'text-cyan-800',
-  info:    'text-cyan-600',
+  skip:    'text-neutral-600',
+  info:    'text-neutral-400',
 }
 
 const LEVEL_PREFIX = {
@@ -193,25 +193,25 @@ export default function Logs() {
   return (
     <div className="p-6 h-full flex flex-col">
       {/* Header */}
-      <div className="flex items-center justify-between mb-4 animate-fade-in">
+      <div className="flex items-center justify-between mb-4 ">
         <div>
-          <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400 tracking-widest flex items-center gap-3">
-            <Terminal className="w-6 h-6 text-cyan-400" />
+          <h1 className="text-2xl font-black text-white tracking-widest flex items-center gap-3">
+            <Terminal className="w-6 h-6 text-white" />
             TERMINAL & LOG CENTER
           </h1>
-          <p className="text-[10px] font-mono text-cyan-600 uppercase tracking-[0.2em] mt-1">
+          <p className="text-[10px] font-mono text-neutral-400 uppercase tracking-[0.2em] mt-1">
             Canlı Log Akışı ve AES-256 Şifreli Log Çözümleyici
           </p>
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex items-center gap-2 bg-[#070b14] border border-cyan-900/40 p-1 rounded-xl">
+        <div className="flex items-center gap-2 bg-neutral-950 border border-neutral-800 p-1 rounded-xl">
           <button
             onClick={() => setActiveTab('live')}
-            className={`px-4 py-1.5 rounded-lg text-xs font-mono font-bold tracking-wider transition-all flex items-center gap-2 ${
+            className={`px-4 py-1.5 rounded-lg text-xs font-mono font-bold tracking-wider  flex items-center gap-2 ${
               activeTab === 'live'
-                ? 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 shadow-[0_0_12px_rgba(6,182,212,0.15)]'
-                : 'text-cyan-700 hover:text-cyan-400'
+                ? 'bg-white text-black text-white border border-white/40 shadow-[0_0_12px_rgba(6,182,212,0.15)]'
+                : 'text-neutral-500 hover:text-white'
             }`}
           >
             <Play className="w-3.5 h-3.5" />
@@ -219,10 +219,10 @@ export default function Logs() {
           </button>
           <button
             onClick={() => setActiveTab('decrypter')}
-            className={`px-4 py-1.5 rounded-lg text-xs font-mono font-bold tracking-wider transition-all flex items-center gap-2 ${
+            className={`px-4 py-1.5 rounded-lg text-xs font-mono font-bold tracking-wider  flex items-center gap-2 ${
               activeTab === 'decrypter'
-                ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-[0_0_12px_rgba(16,185,129,0.15)]'
-                : 'text-cyan-700 hover:text-emerald-400'
+                ? 'bg-neutral-800 text-white border border-white/40 shadow-[0_0_12px_rgba(16,185,129,0.15)]'
+                : 'text-neutral-500 hover:text-white'
             }`}
           >
             <Lock className="w-3.5 h-3.5" />
@@ -234,16 +234,16 @@ export default function Logs() {
       {activeTab === 'live' ? (
         <>
           {/* Live Controls */}
-          <div className="flex items-center justify-between mb-3 animate-slide-up" style={{ animationDelay: '100ms' }}>
+          <div className="flex items-center justify-between mb-3 " style={{ animationDelay: '100ms' }}>
             <div className="flex gap-1">
               {FILTERS.map(f => (
                 <button
                   key={f.key}
                   onClick={() => setFilter(f.key)}
-                  className={`text-[10px] font-mono font-bold px-3 py-1.5 rounded-lg border transition-all tracking-wider ${
+                  className={`text-[10px] font-mono font-bold px-3 py-1.5 rounded-lg border  tracking-wider ${
                     filter === f.key
-                      ? 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30 shadow-[0_0_10px_rgba(6,182,212,0.1)]'
-                      : 'bg-transparent text-cyan-800 border-cyan-900/30 hover:text-cyan-500 hover:border-cyan-500/20'
+                      ? 'bg-white/10 text-white border-neutral-700 shadow-[0_0_10px_rgba(6,182,212,0.1)]'
+                      : 'bg-transparent text-neutral-600 border-neutral-800 hover:text-neutral-300 hover:border-neutral-800'
                   }`}
                 >
                   {f.label}
@@ -259,38 +259,38 @@ export default function Logs() {
               </select>
               <button
                 onClick={() => setAuto(!autoRefresh)}
-                className={`btn-ghost flex items-center gap-2 ${autoRefresh ? '!text-emerald-400 !border-emerald-500/30' : ''}`}
+                className={`btn-ghost flex items-center gap-2 ${autoRefresh ? '!text-white !border-neutral-700' : ''}`}
               >
                 {autoRefresh ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                 {autoRefresh ? 'LIVE' : 'PAUSED'}
               </button>
               <button onClick={load} className="btn-ghost flex items-center gap-2" disabled={loading}>
-                <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-3.5 h-3.5 ${loading ? '' : ''}`} />
               </button>
             </div>
           </div>
 
           {/* Terminal Window */}
-          <div className="flex-1 min-h-0 animate-slide-up" style={{ animationDelay: '200ms' }}>
-            <div className="h-full bg-[#050810] border border-cyan-900/30 rounded-xl overflow-hidden flex flex-col relative">
-              <div className="flex items-center justify-between px-4 py-2 bg-[#070b14] border-b border-cyan-900/30">
+          <div className="flex-1 min-h-0 " style={{ animationDelay: '200ms' }}>
+            <div className="h-full bg-[#050810] border border-neutral-800 rounded-xl overflow-hidden flex flex-col relative">
+              <div className="flex items-center justify-between px-4 py-2 bg-neutral-950 border-b border-neutral-800">
                 <div className="flex items-center gap-2">
                   <div className="flex gap-1.5">
                     <div className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
                     <div className="w-2.5 h-2.5 rounded-full bg-amber-500/60" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/60" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-white/60" />
                   </div>
-                  <span className="text-[9px] font-mono text-cyan-700 ml-2 tracking-widest">ashfir@agent — log stream</span>
+                  <span className="text-[9px] font-mono text-neutral-500 ml-2 tracking-widest">ashfir@agent — log stream</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  {autoRefresh && <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />}
-                  <span className="text-[9px] font-mono text-cyan-800 tracking-wider">{autoRefresh ? 'STREAMING' : 'FROZEN'}</span>
+                  {autoRefresh && <div className="w-1.5 h-1.5 rounded-full bg-white " />}
+                  <span className="text-[9px] font-mono text-neutral-600 tracking-wider">{autoRefresh ? 'STREAMING' : 'FROZEN'}</span>
                 </div>
               </div>
 
               <div ref={containerRef} className="flex-1 overflow-y-auto p-4 font-mono text-[11px] leading-relaxed">
                 {filteredLive.length === 0 ? (
-                  <div className="text-center text-cyan-800 py-12 font-mono">
+                  <div className="text-center text-neutral-600 py-12 font-mono">
                     <Terminal className="w-10 h-10 mx-auto mb-3 opacity-30" />
                     <p className="text-xs tracking-widest">AWAITING LOG DATA...</p>
                   </div>
@@ -305,9 +305,9 @@ export default function Logs() {
                     return (
                       <div
                         key={i}
-                        className={`py-0.5 flex items-start gap-2 hover:bg-cyan-500/5 rounded px-2 -mx-2 transition-colors group`}
+                        className={`py-0.5 flex items-start gap-2 hover:bg-cyan-500/5 rounded px-2 -mx-2  group`}
                       >
-                        <span className="text-cyan-800 select-none flex-shrink-0 opacity-50 group-hover:opacity-100 transition-opacity">
+                        <span className="text-neutral-600 select-none flex-shrink-0 opacity-50 group-hover:opacity-100 ">
                           {String(filteredLive.length - i).padStart(3, '0')}
                         </span>
                         <span className={`flex-shrink-0 ${colorClass} opacity-70`}>{prefix}</span>
@@ -317,9 +317,9 @@ export default function Logs() {
                   })
                 )}
                 <div ref={bottomRef} />
-                <div className="flex items-center gap-1 mt-1 text-cyan-600">
+                <div className="flex items-center gap-1 mt-1 text-neutral-400">
                   <ChevronRight className="w-3 h-3" />
-                  <div className="w-2 h-4 bg-cyan-500 animate-pulse" />
+                  <div className="w-2 h-4 bg-cyan-500 " />
                 </div>
               </div>
             </div>
@@ -327,22 +327,22 @@ export default function Logs() {
         </>
       ) : (
         /* DECRYPTER TAB */
-        <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-3 gap-5 animate-slide-up">
+        <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-3 gap-5 ">
           {/* Controls Panel */}
           <div className="card p-5 flex flex-col gap-4">
             <div>
-              <h2 className="text-sm font-mono font-bold text-cyan-400 uppercase tracking-widest flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <h2 className="text-sm font-mono font-bold text-white uppercase tracking-widest flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-white" />
                 AES-256 Log Çözümleyici
               </h2>
-              <p className="text-[11px] text-cyan-700 mt-1 font-mono">
-                Şifreli <code className="text-cyan-400 font-bold">ashfir.log</code> dosyalarını istemci tarafında anında çözün.
+              <p className="text-[11px] text-neutral-500 mt-1 font-mono">
+                Şifreli <code className="text-white font-bold">ashfir.log</code> dosyalarını istemci tarafında anında çözün.
               </p>
             </div>
 
             {/* Computer Name Input */}
             <div>
-              <label className="block text-[10px] font-mono font-bold text-cyan-600 uppercase tracking-widest mb-1.5">
+              <label className="block text-[10px] font-mono font-bold text-neutral-400 uppercase tracking-widest mb-1.5">
                 Bilgisayar Adı (Computer Name)
               </label>
               <div className="flex gap-2">
@@ -367,20 +367,20 @@ export default function Logs() {
                   </select>
                 )}
               </div>
-              <p className="text-[9px] text-cyan-800 font-mono mt-1">
+              <p className="text-[9px] text-neutral-600 font-mono mt-1">
                 Ajanın çalıştığı Windows makine adı (AES anahtar türetimi için gereklidir).
               </p>
             </div>
 
             {/* File Upload Option */}
             <div>
-              <label className="block text-[10px] font-mono font-bold text-cyan-600 uppercase tracking-widest mb-1.5">
+              <label className="block text-[10px] font-mono font-bold text-neutral-400 uppercase tracking-widest mb-1.5">
                 ashfir.log Yükle Veya Metin Yapıştır
               </label>
-              <label className="border border-dashed border-cyan-800/60 hover:border-cyan-500/50 bg-[#060913] rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer transition-all group mb-3">
-                <Upload className="w-6 h-6 text-cyan-600 group-hover:text-cyan-400 transition-colors mb-1" />
-                <span className="text-xs font-mono text-cyan-500 font-bold">ashfir.log Dosyası Seç</span>
-                <span className="text-[9px] font-mono text-cyan-800 mt-0.5">Veya şifreli Base64 metni aşağıya yapıştırın</span>
+              <label className="border border-dashed border-cyan-800/60 hover:border-cyan-500/50 bg-[#060913] rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer  group mb-3">
+                <Upload className="w-6 h-6 text-neutral-400 group-hover:text-white  mb-1" />
+                <span className="text-xs font-mono text-neutral-300 font-bold">ashfir.log Dosyası Seç</span>
+                <span className="text-[9px] font-mono text-neutral-600 mt-0.5">Veya şifreli Base64 metni aşağıya yapıştırın</span>
                 <input type="file" accept=".log,.txt" className="hidden" onChange={handleFileUpload} />
               </label>
 
@@ -400,7 +400,7 @@ export default function Logs() {
                 disabled={decrypting}
                 className="btn-primary flex-1 flex items-center justify-center gap-2 text-xs py-2.5"
               >
-                <Unlock className={`w-4 h-4 ${decrypting ? 'animate-spin' : ''}`} />
+                <Unlock className={`w-4 h-4 ${decrypting ? '' : ''}`} />
                 {decrypting ? 'ŞİFRE ÇÖZÜLÜYOR...' : 'LOGLARI ÇÖZ'}
               </button>
               {decryptedLogs.length > 0 && (
@@ -415,9 +415,9 @@ export default function Logs() {
 
             {/* Stats Summary */}
             {decryptedStats && (
-              <div className="p-3 bg-cyan-950/20 border border-cyan-900/30 rounded-lg flex items-center justify-between text-[11px] font-mono">
-                <span className="text-cyan-600">Toplam: <strong className="text-cyan-300">{decryptedStats.total}</strong></span>
-                <span className="text-emerald-400">Çözülen: <strong>{decryptedStats.success}</strong></span>
+              <div className="p-3 bg-cyan-950/20 border border-neutral-800 rounded-lg flex items-center justify-between text-[11px] font-mono">
+                <span className="text-neutral-400">Toplam: <strong className="text-white">{decryptedStats.total}</strong></span>
+                <span className="text-white">Çözülen: <strong>{decryptedStats.success}</strong></span>
                 {decryptedStats.fail > 0 && (
                   <span className="text-red-400">Hatalı: <strong>{decryptedStats.fail}</strong></span>
                 )}
@@ -428,21 +428,21 @@ export default function Logs() {
           {/* Decrypted Output Screen */}
           <div className="lg:col-span-2 card p-0 flex flex-col overflow-hidden">
             {/* Terminal Header */}
-            <div className="flex items-center justify-between px-4 py-3 bg-[#070b14] border-b border-cyan-900/30">
+            <div className="flex items-center justify-between px-4 py-3 bg-neutral-950 border-b border-neutral-800">
               <div className="flex items-center gap-3">
                 <div className="flex gap-1.5">
                   <div className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
                   <div className="w-2.5 h-2.5 rounded-full bg-amber-500/60" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/60" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/60" />
                 </div>
-                <span className="text-xs font-mono font-bold text-cyan-400 tracking-wider">
+                <span className="text-xs font-mono font-bold text-white tracking-wider">
                   DECRYPTED LOG VIEWER ({filteredDecrypted.length})
                 </span>
               </div>
 
               <div className="flex items-center gap-2">
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-cyan-700" />
+                  <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-neutral-500" />
                   <input
                     type="text"
                     placeholder="Filtrele..."
@@ -456,7 +456,7 @@ export default function Logs() {
                     onClick={handleCopyDecrypted}
                     className="btn-ghost flex items-center gap-1.5 text-[10px] py-1 px-2.5"
                   >
-                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copied ? <Check className="w-3.5 h-3.5 text-white" /> : <Copy className="w-3.5 h-3.5" />}
                     {copied ? 'KOPYALANDI' : 'KOPYALA'}
                   </button>
                 )}
@@ -466,7 +466,7 @@ export default function Logs() {
             {/* Decrypted Log List */}
             <div className="flex-1 overflow-y-auto p-4 font-mono text-[11px] leading-relaxed bg-[#050810]">
               {decryptedLogs.length === 0 ? (
-                <div className="text-center text-cyan-800 py-20 font-mono">
+                <div className="text-center text-neutral-600 py-20 font-mono">
                   <Unlock className="w-12 h-12 mx-auto mb-3 opacity-20" />
                   <p className="text-xs tracking-widest">ŞİFRESİ ÇÖZÜLMÜŞ LOGLAR BURADA GÖRÜNTÜLENİR</p>
                   <p className="text-[10px] text-cyan-900 mt-1">Sol taraftan bir ashfir.log dosyası yükleyin ve Bilgisayar Adını girin.</p>
@@ -478,9 +478,9 @@ export default function Logs() {
                   return (
                     <div
                       key={i}
-                      className="py-0.5 flex items-start gap-2 hover:bg-cyan-500/5 rounded px-2 -mx-2 transition-colors group"
+                      className="py-0.5 flex items-start gap-2 hover:bg-cyan-500/5 rounded px-2 -mx-2  group"
                     >
-                      <span className="text-cyan-800 select-none flex-shrink-0 opacity-50 group-hover:opacity-100 transition-opacity">
+                      <span className="text-neutral-600 select-none flex-shrink-0 opacity-50 group-hover:opacity-100 ">
                         {String(i + 1).padStart(3, '0')}
                       </span>
                       <span className={`flex-shrink-0 ${colorClass} opacity-70`}>{prefix}</span>
