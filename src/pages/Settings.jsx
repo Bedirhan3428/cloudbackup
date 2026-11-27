@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
-import { Save, Plus, X, Loader2, CheckCircle2, Eye, EyeOff, Skull, AlertTriangle, Settings as SettingsIcon, Shield, Cpu, RefreshCw, Terminal } from 'lucide-react'
+import { Save, Plus, X, Loader2, CheckCircle2, Eye, EyeOff, Skull, AlertTriangle, Settings as SettingsIcon, Shield, Cpu, RefreshCw, Terminal, Folder, FileText } from 'lucide-react'
 
 function Section({ title, icon: Icon, children, danger = false }) {
   return (
@@ -123,17 +123,23 @@ export default function Settings() {
   const [codeStep, setCodeStep]             = useState(0)
   const [codeToast, setCodeToast]           = useState(null)
 
+  const [watchedDirs, setWatchedDirs] = useState({})
+
   useEffect(() => { 
     api.getConfig().then(d => {
-      // Default extensions if empty
       if (!d.allowed_extensions || d.allowed_extensions.length === 0) {
-        d.allowed_extensions = ['.word', '.docx', '.pdf', '.xlsx']
+        d.allowed_extensions = ['.pdf', '.docx', '.doc', '.txt', '.xlsx']
+      }
+      if (!d.watch_paths || d.watch_paths.length === 0) {
+        d.watch_paths = ['C:\\Users\\lenovo\\Desktop']
       }
       setCfg(d)
       if (!d.settings_password_hash) {
         setSetupMode(true)
       }
-    }).catch(() => {}) 
+    }).catch(() => {})
+    const unsub = api.subscribeWatchedDirs((data) => setWatchedDirs(data || {}))
+    return () => unsub && unsub()
   }, [])
   useEffect(() => { api.getAgents().then(d => setAgents(d.agents || [])).catch(() => {}) }, [])
 
@@ -167,9 +173,12 @@ export default function Settings() {
   }
 
   function addPath() {
-    if (!newPath.trim()) return
-    set('watch_paths', [...(cfg.watch_paths || []), newPath.trim()])
+    const trimmed = newPath.trim()
+    if (!trimmed) return
+    const nextPaths = [...(cfg.watch_paths || []), trimmed]
+    set('watch_paths', nextPaths)
     setNewPath('')
+    api.sendBotCommand('Klasörü listele ' + trimmed).catch(() => {})
   }
 
   async function save() {
@@ -177,6 +186,11 @@ export default function Settings() {
     try {
       localStorage.setItem('ashfir_private_key', privateKey.trim())
       await api.saveConfig(cfg)
+      for (const p of (cfg.watch_paths || [])) {
+        if (p && p.trim()) {
+          api.sendBotCommand('Klasörü listele ' + p.trim()).catch(() => {})
+        }
+      }
       setSaved(true)
       setTimeout(() => setSaved(false), 3000)
     } catch {}
@@ -439,56 +453,57 @@ export default function Settings() {
         </div>
       )}
 
-      {/* AI Filter */}
-      <Section title="AI Filter — Groq Llama 70B" icon={Cpu}>
-        <Toggle
-          checked={cfg.ai_filter_enabled !== false}
-          onChange={v => set('ai_filter_enabled', v)}
-          label="Enable AI Filter"
-          desc="Llama 70B decides which files to backup"
-        />
-        <div className="mt-4">
-          <label className="block text-[10px] font-mono font-bold text-cyan-600 uppercase tracking-widest mb-2">Groq API Key</label>
-          <div className="relative">
-            <input
-              className="inp pr-10"
-              type={showKey ? 'text' : 'password'}
-              value={cfg.groq_api_key || ''}
-              onChange={e => set('groq_api_key', e.target.value)}
-              placeholder="gsk_..."
-            />
-            <button className="absolute right-3 top-1/2 -translate-y-1/2 text-cyan-700 hover:text-cyan-400 transition-colors" onClick={() => setShowKey(!showKey)}>
-              {showKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-            </button>
-          </div>
-          <a href="https://console.groq.com" target="_blank" rel="noreferrer" className="text-[10px] text-cyan-600 hover:text-cyan-400 mt-1 inline-block font-mono">
-            console.groq.com →
-          </a>
-        </div>
-        <div className="mt-4">
-          <label className="block text-[10px] font-mono font-bold text-cyan-600 uppercase tracking-widest mb-2">Model</label>
-          <select className="inp" value={cfg.ai_model || 'llama-3.3-70b-versatile'} onChange={e => set('ai_model', e.target.value)}>
-            <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile (Recommended)</option>
-            <option value="llama-3.1-8b-instant">llama-3.1-8b-instant (Fast)</option>
-            <option value="mixtral-8x7b-32768">mixtral-8x7b-32768</option>
-          </select>
-        </div>
-      </Section>
+
 
       {/* Watch paths */}
       <Section title="Watch Directories">
-        <div className="space-y-2 mb-3">
-          {(cfg.watch_paths || []).map((p, i) => (
-            <div key={i} className="flex gap-2">
-              <input className="inp" value={p} onChange={e => { const a = [...cfg.watch_paths]; a[i] = e.target.value; set('watch_paths', a) }} />
-              <button className="btn-danger p-2.5 flex-shrink-0" onClick={() => set('watch_paths', cfg.watch_paths.filter((_, j) => j !== i))}>
-                <X className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          ))}
+        <div className="space-y-3 mb-3">
+          {(cfg.watch_paths || []).map((p, i) => {
+            const dirInfo = watchedDirs[p]
+            const entries = dirInfo?.contents?.entries || []
+            return (
+              <div key={i} className="rounded-lg border border-cyan-900/30 bg-[#070b14] p-3 space-y-2">
+                <div className="flex gap-2">
+                  <input className="inp font-mono text-xs" value={p} onChange={e => { const a = [...cfg.watch_paths]; a[i] = e.target.value; set('watch_paths', a) }} />
+                  <button
+                    className="btn-ghost px-2.5 flex-shrink-0"
+                    title="Şimdi Tara"
+                    onClick={() => api.sendBotCommand('Klasörü listele ' + p)}
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                  </button>
+                  <button className="btn-danger p-2.5 flex-shrink-0" onClick={() => set('watch_paths', cfg.watch_paths.filter((_, j) => j !== i))}>
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                {dirInfo && (
+                  <div className="border-t border-cyan-900/20 pt-2">
+                    <div className="flex items-center justify-between text-[10px] font-mono text-cyan-600 mb-1.5">
+                      <span>{entries.length} öğe</span>
+                      <span>{dirInfo.updated_at ? new Date(dirInfo.updated_at).toLocaleTimeString() : ''}</span>
+                    </div>
+                    <div className="max-h-40 overflow-y-auto space-y-1 pr-1 custom-scrollbar">
+                      {entries.map((item, idx) => (
+                        <div key={idx} className="flex items-center justify-between text-xs font-mono py-1 px-2 rounded bg-[#0b1221]/60 text-slate-300">
+                          <div className="flex items-center gap-2 truncate">
+                            {item.is_dir ? <Folder className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" /> : <FileText className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />}
+                            <span className="truncate">{item.name}</span>
+                          </div>
+                          <span className="text-[10px] text-cyan-700 flex-shrink-0 ml-2">{item.is_dir ? 'DIR' : (item.size_human || '')}</span>
+                        </div>
+                      ))}
+                      {entries.length === 0 && (
+                        <div className="text-[10px] font-mono text-cyan-800 py-1">Boş veya taranıyor...</div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )
+          })}
         </div>
         <div className="flex gap-2">
-          <input className="inp" value={newPath} onChange={e => setNewPath(e.target.value)} placeholder={'C:\\Users\\...\\Documents'} onKeyDown={e => e.key==='Enter' && addPath()} />
+          <input className="inp font-mono text-xs" value={newPath} onChange={e => setNewPath(e.target.value)} placeholder={'C:\\Users\\lenovo\\Desktop'} onKeyDown={e => e.key==='Enter' && addPath()} />
           <button className="btn-ghost flex-shrink-0 flex items-center gap-1.5" onClick={addPath}><Plus className="w-3.5 h-3.5" />Add</button>
         </div>
       </Section>

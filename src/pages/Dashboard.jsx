@@ -111,16 +111,16 @@ export default function Dashboard() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <StatCard icon={Cloud} label="Total Files" value={stats?.total_files?.toLocaleString()} sub="Firebase Storage" delay={0} />
         <StatCard icon={Database} label="Storage Used" value={stats?.total_size_human} sub="Encrypted Data" delay={100} />
         <StatCard icon={Cpu} label="Nodes" value={`${agents.filter(a=>a.online).length} / ${agents.length}`} sub="Agent Status" delay={200} />
-        <StatCard icon={Brain} label="AI Skipped" value={agents.reduce((s,a)=>s+(a.ai_skipped||0),0).toLocaleString()} sub="Filtered Out" delay={300} />
+        <StatCard icon={Zap} label="Active Sync" value={`${agents.reduce((s,a)=>s+(a.files_uploaded||0),0).toLocaleString()} Files`} sub="Automated Backup" delay={300} />
       </div>
 
-      <div className="grid grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Recent files - 2 cols */}
-        <div className="col-span-2 card overflow-hidden animate-slide-up" style={{ animationDelay: '400ms' }}>
+        <div className="lg:col-span-2 card overflow-hidden animate-slide-up" style={{ animationDelay: '400ms' }}>
           <div className="flex items-center justify-between px-5 py-4 border-b border-cyan-900/30">
             <div className="flex gap-4">
               <button 
@@ -231,7 +231,7 @@ export default function Dashboard() {
                   </div>
                   <div className="grid grid-cols-2 gap-x-3 text-[10px] text-cyan-700 font-mono">
                     <span>Uploaded: <span className="text-cyan-400">{a.files_uploaded}</span></span>
-                    <span>Skipped: <span className="text-amber-500">{a.ai_skipped || 0}</span></span>
+                    <span>Status: <span className="text-emerald-400">{a.online ? 'Online' : 'Offline'}</span></span>
                     {a.last_file && <span className="col-span-2 truncate">Last: <span className="text-cyan-500">{a.last_file}</span></span>}
                   </div>
                   {(() => {

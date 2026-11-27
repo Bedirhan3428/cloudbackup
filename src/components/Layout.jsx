@@ -53,7 +53,6 @@ const navItems = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { to: '/files',     icon: FolderOpen,      label: 'Dosyalar' },
   { to: '/incoming-files', icon: List,       label: 'Gelen Dosyalar' },
-  { to: '/chat',      icon: Sparkles,        label: 'Intelligence' }, // AI Sayfası
   { to: '/settings',  icon: Settings,        label: 'Ayarlar' },
   { to: '/logs',      icon: FileText,        label: 'Terminal' },
   { to: '/system-map',icon: HardDrive,       label: 'Explorer' },
@@ -62,6 +61,7 @@ const navItems = [
 export default function Layout() {
   const navigate = useNavigate()
   const [agents, setAgents] = useState([])
+  const [menuOpen, setMenuOpen] = useState(false)
 
   // Privacy Protection State
   const [privacyLocked, setPrivacyLocked] = useState(false)
@@ -203,158 +203,231 @@ export default function Layout() {
 
   const onlineCount = agents.filter(a => a.online).length
 
-  return (
-    <div className="flex min-h-screen bg-[#050814]">
-      {/* Sidebar */}
-      <aside className="w-56 flex-shrink-0 flex flex-col fixed inset-y-0 left-0 z-30 bg-[#070b14]/90 backdrop-blur-xl border-r border-cyan-900/30">
-        
-        {/* Logo */}
-        <div className="px-5 py-5 border-b border-cyan-900/30">
-          <div className="flex items-center gap-3">
-            <div className="relative w-8 h-8">
-              <div className="absolute inset-0 border border-cyan-500/30 rounded-lg animate-pulse-glow" />
-              <div className="w-8 h-8 rounded-lg bg-cyan-950/50 border border-cyan-500/30 flex items-center justify-center relative z-10">
-                <Cpu className="w-4 h-4 text-cyan-400" />
-              </div>
+  // Main navigation elements shared between Desktop & Drawer
+  const renderSidebarContent = (isDrawer = false) => (
+    <div className="flex flex-col h-full bg-[#070b14]/90 backdrop-blur-xl border-r border-cyan-900/30">
+      {/* Logo */}
+      <div className="px-5 py-5 border-b border-cyan-900/30 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="relative w-8 h-8">
+            <div className="absolute inset-0 border border-cyan-500/30 rounded-lg animate-pulse-glow" />
+            <div className="w-8 h-8 rounded-lg bg-cyan-950/50 border border-cyan-500/30 flex items-center justify-center relative z-10">
+              <Cpu className="w-4 h-4 text-cyan-400" />
             </div>
-            <span className="font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400 text-sm tracking-widest">ASHFIR</span>
           </div>
+          <span className="font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400 text-sm tracking-widest">ASHFIR</span>
         </div>
+        {isDrawer && (
+          <button 
+            onClick={() => setMenuOpen(false)}
+            className="p-1.5 rounded-lg border border-cyan-900/30 text-cyan-500 hover:text-cyan-400"
+          >
+            ✕
+          </button>
+        )}
+      </div>
 
-        {/* Key badge */}
-        <div className="px-4 py-2.5 border-b border-cyan-900/30">
-          <div className="font-mono text-[9px] text-cyan-600/50 bg-[#050810] rounded px-2 py-1.5 truncate border border-cyan-900/20 tracking-wider">
-            {getKey()}
-          </div>
+      {/* Key badge */}
+      <div className="px-4 py-2.5 border-b border-cyan-900/30">
+        <div className="font-mono text-[9px] text-cyan-600/50 bg-[#050810] rounded px-2 py-1.5 truncate border border-cyan-900/20 tracking-wider">
+          {getKey()}
         </div>
+      </div>
 
-        {/* Privacy Lock Card */}
-        {privacyHash && (
-          <div className="px-4 py-3 border-b border-cyan-900/30 no-scramble">
-            <div className="flex items-center justify-between mb-2">
-              <span className={`text-[8px] font-mono font-bold tracking-widest uppercase ${privacyLocked ? 'text-red-400' : 'text-emerald-400'}`}>
-                {privacyLocked ? '🔒 VERİ KİLİTLİ' : '🔓 GİZLİLİK AÇIK'}
-              </span>
-              {!privacyLocked && (
-                <button 
-                  onClick={() => {
-                    localStorage.removeItem('privacy_unlocked_token');
-                    window.location.reload();
-                  }}
-                  className="text-[8px] font-mono text-cyan-700 hover:text-red-400 transition-colors uppercase font-bold"
-                >
-                  KİLİTLE
-                </button>
-              )}
-            </div>
-            
-            {privacyLocked ? (
-              <div className="space-y-1.5">
-                <input
-                  type="password"
-                  className="inp text-[10px] font-mono text-center tracking-widest py-1 bg-[#050810]"
-                  value={privacyInput}
-                  onChange={e => setPrivacyInput(e.target.value)}
-                  placeholder="Şifre Girin"
-                  disabled={privacyLockoutSecs > 0}
-                  onKeyDown={e => {
-                    if (e.key === 'Enter' && privacyLockoutSecs === 0) {
-                      handlePrivacyUnlock()
-                    }
-                  }}
-                />
-                {privacyError && (
-                  <div className="text-[8px] font-mono text-red-400 text-center">
-                    {privacyError}
-                  </div>
-                )}
-                <button
-                  onClick={handlePrivacyUnlock}
-                  disabled={privacyLockoutSecs > 0}
-                  className="w-full btn-primary py-1 px-2 text-[8px] font-mono font-bold flex items-center justify-center gap-1 border-red-500/25 text-red-400 bg-red-500/5 hover:bg-red-500/10"
-                >
-                  <Zap className="w-2.5 h-2.5" />
-                  {privacyLockoutSecs > 0 ? `ENGELLENDİ (${privacyLockoutSecs}s)` : 'KİLİT AÇ'}
-                </button>
-              </div>
-            ) : (
-              <div className="text-[9px] font-mono text-cyan-600/70 italic">
-                Gizlilik şifresi aktif.
-              </div>
+      {/* Privacy Lock Card */}
+      {privacyHash && (
+        <div className="px-4 py-3 border-b border-cyan-900/30 no-scramble">
+          <div className="flex items-center justify-between mb-2">
+            <span className={`text-[8px] font-mono font-bold tracking-widest uppercase ${privacyLocked ? 'text-red-400' : 'text-emerald-400'}`}>
+              {privacyLocked ? '🔒 VERİ KİLİTLİ' : '🔓 GİZLİLİK AÇIK'}
+            </span>
+            {!privacyLocked && (
+              <button 
+                onClick={() => {
+                  localStorage.removeItem('privacy_unlocked_token');
+                  window.location.reload();
+                }}
+                className="text-[8px] font-mono text-cyan-700 hover:text-red-400 transition-colors uppercase font-bold"
+              >
+                KİLİTLE
+              </button>
             )}
           </div>
-        )}
-
-        {/* Nav */}
-        <nav className="flex-1 px-3 py-4 space-y-1">
-          {navItems.map(({ to, icon: Icon, label }) => (
-            <NavLink
-              key={to}
-              to={to}
-              className={({ isActive }) =>
-                `flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-mono font-bold tracking-wider uppercase transition-all duration-200 ` +
-                (isActive
-                  ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.1)]'
-                  : 'text-cyan-700 hover:text-cyan-400 hover:bg-cyan-500/5 border border-transparent')
-              }
-            >
-              <Icon className="w-4 h-4 flex-shrink-0" />
-              {label}
-            </NavLink>
-          ))}
-        </nav>
-
-        {/* Agent status */}
-        <div className="px-4 py-3 border-t border-cyan-900/30">
-          <div className="text-[9px] font-mono font-bold text-cyan-700 uppercase tracking-[0.2em] mb-2">
-            Connected Nodes
-          </div>
-          {agents.length === 0 ? (
-            <div className="flex items-center gap-2 text-[10px] text-cyan-800 font-mono">
-              <div className="w-1.5 h-1.5 rounded-full bg-cyan-900" />
-              No agents linked
+          
+          {privacyLocked ? (
+            <div className="space-y-1.5">
+              <input
+                type="password"
+                className="inp text-[10px] font-mono text-center tracking-widest py-1 bg-[#050810]"
+                value={privacyInput}
+                onChange={e => setPrivacyInput(e.target.value)}
+                placeholder="Şifre Girin"
+                disabled={privacyLockoutSecs > 0}
+                onKeyDown={e => {
+                  if (e.key === 'Enter' && privacyLockoutSecs === 0) {
+                    handlePrivacyUnlock()
+                  }
+                }}
+              />
+              {privacyError && (
+                <div className="text-[8px] font-mono text-red-400 text-center">
+                  {privacyError}
+                </div>
+              )}
+              <button
+                onClick={handlePrivacyUnlock}
+                disabled={privacyLockoutSecs > 0}
+                className="w-full btn-primary py-1 px-2 text-[8px] font-mono font-bold flex items-center justify-center gap-1 border-red-500/25 text-red-400 bg-red-500/5 hover:bg-red-500/10"
+              >
+                <Zap className="w-2.5 h-2.5" />
+                {privacyLockoutSecs > 0 ? `ENGELLENDİ (${privacyLockoutSecs}s)` : 'KİLİT AÇ'}
+              </button>
             </div>
           ) : (
-            <div className="space-y-1.5">
-              {agents.slice(0, 3).map(a => (
-                <div key={a.machine_name} className="flex items-center gap-2">
-                  <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${a.online ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]' : 'bg-cyan-900'}`} />
-                  <div className="min-w-0">
-                    <div className="text-[10px] text-cyan-400/80 truncate font-mono">{a.machine_name}</div>
-                    <div className="text-[9px] text-cyan-700 font-mono">{a.files_uploaded} files</div>
-                  </div>
-                </div>
-              ))}
-              {agents.length > 3 && <div className="text-[9px] text-cyan-700 font-mono">+{agents.length - 3} more</div>}
-            </div>
-          )}
-          {onlineCount > 0 && (
-            <div className="mt-2 flex items-center gap-1.5">
-              <Zap className="w-3 h-3 text-emerald-400" />
-              <span className="text-[9px] text-emerald-400 font-mono font-bold tracking-wider">{onlineCount} ONLINE</span>
+            <div className="text-[9px] font-mono text-cyan-600/70 italic">
+              Gizlilik şifresi aktif.
             </div>
           )}
         </div>
+      )}
 
-        {/* Logout */}
-        <div className="px-3 pb-4">
-          <button
-            onClick={logout}
-            className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-mono text-cyan-800 hover:text-red-400 hover:bg-red-500/5 w-full transition-all border border-transparent hover:border-red-500/20 tracking-wider uppercase font-bold"
+      {/* Nav */}
+      <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+        {navItems.map(({ to, icon: Icon, label }) => (
+          <NavLink
+            key={to}
+            to={to}
+            onClick={() => setMenuOpen(false)}
+            className={({ isActive }) =>
+              `flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-mono font-bold tracking-wider uppercase transition-all duration-200 ` +
+              (isActive
+                ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.1)]'
+                : 'text-cyan-700 hover:text-cyan-400 hover:bg-cyan-500/5 border border-transparent')
+            }
           >
-            <LogOut className="w-4 h-4" />
-            Disconnect
-          </button>
+            <Icon className="w-4 h-4 flex-shrink-0" />
+            {label}
+          </NavLink>
+        ))}
+      </nav>
+
+      {/* Agent status */}
+      <div className="px-4 py-3 border-t border-cyan-900/30">
+        <div className="text-[9px] font-mono font-bold text-cyan-700 uppercase tracking-[0.2em] mb-2">
+          Connected Nodes
         </div>
+        {agents.length === 0 ? (
+          <div className="flex items-center gap-2 text-[10px] text-cyan-800 font-mono">
+            <div className="w-1.5 h-1.5 rounded-full bg-cyan-900" />
+            No agents linked
+          </div>
+        ) : (
+          <div className="space-y-1.5">
+            {agents.slice(0, 3).map(a => (
+              <div key={a.machine_name} className="flex items-center gap-2">
+                <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${a.online ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]' : 'bg-cyan-900'}`} />
+                <div className="min-w-0">
+                  <div className="text-[10px] text-cyan-400/80 truncate font-mono">{a.machine_name}</div>
+                  <div className="text-[9px] text-cyan-700 font-mono">{a.files_uploaded} files</div>
+                </div>
+              </div>
+            ))}
+            {agents.length > 3 && <div className="text-[9px] text-cyan-700 font-mono">+{agents.length - 3} more</div>}
+          </div>
+        )}
+        {onlineCount > 0 && (
+          <div className="mt-2 flex items-center gap-1.5">
+            <Zap className="w-3 h-3 text-emerald-400" />
+            <span className="text-[9px] text-emerald-400 font-mono font-bold tracking-wider">{onlineCount} ONLINE</span>
+          </div>
+        )}
+      </div>
+
+      {/* Logout */}
+      <div className="px-3 pb-4">
+        <button
+          onClick={logout}
+          className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-mono text-cyan-800 hover:text-red-400 hover:bg-red-500/5 w-full transition-all border border-transparent hover:border-red-500/20 tracking-wider uppercase font-bold"
+        >
+          <LogOut className="w-4 h-4" />
+          Disconnect
+        </button>
+      </div>
+    </div>
+  )
+
+  return (
+    <div className="flex min-h-screen bg-[#050814]">
+      {/* Desktop Sidebar */}
+      <aside className="w-56 flex-shrink-0 hidden md:flex flex-col fixed inset-y-0 left-0 z-30">
+        {renderSidebarContent(false)}
       </aside>
 
-      {/* Content */}
-      <div className="ml-56 flex-1 h-screen overflow-auto relative">
-        {/* Subtle grid background */}
-        <div className="fixed inset-0 ml-56 pointer-events-none grid-bg opacity-50" />
-        <div className="relative z-10">
-          <Outlet />
+      {/* Mobile Header Bar */}
+      <header className="flex md:hidden items-center justify-between px-4 py-3 bg-[#070b14]/90 backdrop-blur-xl border-b border-cyan-900/30 fixed top-0 inset-x-0 z-40">
+        <div className="flex items-center gap-2">
+          <Cpu className="w-5 h-5 text-cyan-400" />
+          <span className="font-black text-cyan-400 text-xs tracking-widest">ASHFIR</span>
         </div>
+        <div className="flex items-center gap-3">
+          {onlineCount > 0 && (
+            <div className="flex items-center gap-1 bg-emerald-500/10 border border-emerald-500/20 rounded px-1.5 py-0.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-[8px] text-emerald-400 font-mono font-bold">{onlineCount} ON</span>
+            </div>
+          )}
+          <button 
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="p-1.5 rounded-lg border border-cyan-900/30 text-cyan-400 active:bg-cyan-500/10 transition-colors"
+          >
+            <span className="text-sm font-mono font-bold">MENU</span>
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Menu Drawer (Slide-over overlay) */}
+      {menuOpen && (
+        <div className="fixed inset-0 z-50 flex md:hidden">
+          {/* Backdrop overlay */}
+          <div 
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm" 
+            onClick={() => setMenuOpen(false)}
+          />
+          <aside className="w-64 max-w-xs relative flex flex-col h-full z-10 shadow-2xl">
+            {renderSidebarContent(true)}
+          </aside>
+        </div>
+      )}
+
+      {/* Mobile Bottom Tab Bar */}
+      <nav className="flex md:hidden justify-around items-center fixed bottom-0 inset-x-0 h-14 bg-[#070b14]/95 backdrop-blur-xl border-t border-cyan-900/30 z-40 px-2 select-none">
+        {[
+          { to: '/dashboard', icon: LayoutDashboard, label: 'Panel' },
+          { to: '/files',     icon: FolderOpen,      label: 'Dosya' },
+          { to: '/system-map',icon: HardDrive,       label: 'Keşfet' },
+          { to: '/autonomous-agent', icon: Cpu,      label: 'Otonom' }
+        ].map(({ to, icon: Icon, label }) => (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) =>
+              `flex flex-col items-center justify-center flex-1 py-1 text-[9px] font-mono font-bold uppercase transition-colors ` +
+              (isActive ? 'text-cyan-400' : 'text-cyan-700')
+            }
+          >
+            <Icon className="w-4 h-4 mb-0.5" />
+            <span>{label}</span>
+          </NavLink>
+        ))}
+      </nav>
+
+      {/* Main Content Layout Wrapper */}
+      <div className="flex-1 md:ml-56 min-h-screen overflow-x-hidden pt-14 md:pt-0 pb-14 md:pb-0 relative flex flex-col">
+        {/* Subtle grid background */}
+        <div className="fixed inset-0 md:ml-56 pointer-events-none grid-bg opacity-30 z-0" />
+        <main className="flex-1 relative z-10 flex flex-col w-full">
+          <Outlet />
+        </main>
       </div>
     </div>
   )

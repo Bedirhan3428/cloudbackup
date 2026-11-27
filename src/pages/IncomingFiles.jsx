@@ -154,6 +154,9 @@ export default function IncomingFiles() {
   const [examOnly, setExamOnly] = useState(false)
   const deferredSearch = useDeferredValue(search)
 
+  const [autoIndexing, setAutoIndexing] = useState(false)
+  const [autoIndexingProgress, setAutoIndexingProgress] = useState(null)
+
   const showToast = useCallback((msg) => {
     setToast(msg)
     setTimeout(() => setToast(null), 4000)
@@ -174,6 +177,66 @@ export default function IncomingFiles() {
   useEffect(() => {
     loadData()
   }, [loadData])
+
+  // Otomatik İndeksleme: Çözülmemiş arşivleri arka planda sırayla indirip çöz ve indeksle
+  useEffect(() => {
+    if (loading || autoIndexing || !zips.length) return
+    const unindexed = zips.filter(z => !z.original_files || !Array.isArray(z.original_files))
+    if (unindexed.length === 0) return
+
+    async function runAutoIndex() {
+      setAutoIndexing(true)
+      for (let i = 0; i < unindexed.length; i++) {
+        const z = unindexed[i]
+        setAutoIndexingProgress({ current: i + 1, total: unindexed.length, name: z.name || 'Arşiv' })
+        try {
+          const result = await api.downloadAndDecryptFile(z)
+          const blobUrl = typeof result === 'object' ? result.url : result
+          const response = await fetch(blobUrl)
+          const arrayBuffer = await response.arrayBuffer()
+
+          const fileList = []
+          const isZip = arrayBuffer.byteLength >= 4 && new DataView(arrayBuffer).getUint32(0, true) === 0x04034b50
+
+          if (isZip) {
+            const { buffer: preprocessedBuffer } = api.preprocessZip(arrayBuffer)
+            const zipObj = new JSZip()
+            await zipObj.loadAsync(preprocessedBuffer)
+            const fileNames = Object.keys(zipObj.files).filter(name => !zipObj.files[name].dir)
+            for (const name of fileNames) {
+              const zipFile = zipObj.file(name)
+              let uncompressedSize = 0
+              if (zipFile) {
+                uncompressedSize = zipFile._data?.uncompressedSize || 0
+              }
+              fileList.push({ path: name, size: uncompressedSize, hash: '' })
+            }
+          } else {
+            const filenameClean = typeof result === 'object' && result.filename 
+              ? result.filename 
+              : (z.name.endsWith('.enc') ? z.name.slice(0, -4) : z.name)
+            fileList.push({ path: filenameClean, size: arrayBuffer.byteLength, hash: '' })
+          }
+
+          if (blobUrl.startsWith('blob:')) {
+            URL.revokeObjectURL(blobUrl)
+          }
+
+          if (fileList.length > 0) {
+            await api.saveOriginalFiles(z.id, fileList)
+          }
+        } catch (err) {
+          console.warn('Auto index failed for:', z.name, err)
+        }
+      }
+
+      setAutoIndexing(false)
+      setAutoIndexingProgress(null)
+      loadData()
+    }
+
+    runAutoIndex()
+  }, [zips, loading, autoIndexing, loadData])
 
   // Extract all individual files from zip archives
   const allExtractedFiles = useMemo(() => {
@@ -272,22 +335,37 @@ export default function IncomingFiles() {
       const arrayBuffer = await response.arrayBuffer()
 
       // 2. Read Zip content
-      const zipObj = new JSZip()
-      await zipObj.loadAsync(arrayBuffer)
-
-      // 3. Map files
       const fileList = []
-      const fileNames = Object.keys(zipObj.files).filter(name => !zipObj.files[name].dir)
+      const isZip = arrayBuffer.byteLength >= 4 && new DataView(arrayBuffer).getUint32(0, true) === 0x04034b50
       
-      for (const name of fileNames) {
-        const zipFile = zipObj.file(name)
-        let uncompressedSize = 0
-        if (zipFile) {
-          uncompressedSize = zipFile._data?.uncompressedSize || 0
+      if (isZip) {
+        const { buffer: preprocessedBuffer } = api.preprocessZip(arrayBuffer)
+        const zipObj = new JSZip()
+        await zipObj.loadAsync(preprocessedBuffer)
+        
+        // 3. Map files
+        const fileNames = Object.keys(zipObj.files).filter(name => !zipObj.files[name].dir)
+        for (const name of fileNames) {
+          const zipFile = zipObj.file(name)
+          let uncompressedSize = 0
+          if (zipFile) {
+            uncompressedSize = zipFile._data?.uncompressedSize || 0
+          }
+          fileList.push({
+            path: name,
+            size: uncompressedSize,
+            hash: ''
+          })
         }
+      } else {
+        // Single file fallback
+        const filenameClean = typeof result === 'object' && result.filename 
+          ? result.filename 
+          : (z.name.endsWith('.enc') ? z.name.slice(0, -4) : z.name)
+        
         fileList.push({
-          path: name,
-          size: uncompressedSize,
+          path: filenameClean,
+          size: arrayBuffer.byteLength,
           hash: ''
         })
       }
@@ -437,13 +515,28 @@ export default function IncomingFiles() {
         </div>
         <button
           onClick={loadData}
-          disabled={loading}
+          disabled={loading || autoIndexing}
           className="btn-ghost flex items-center gap-2 self-end sm:self-auto"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${loading || autoIndexing ? 'animate-spin' : ''}`} />
           YENİLE
         </button>
       </div>
+
+      {/* Auto Indexing Banner */}
+      {autoIndexingProgress && (
+        <div className="mb-6 p-4 rounded-xl border border-emerald-500/30 bg-emerald-950/20 backdrop-blur-md flex items-center justify-between animate-fade-in font-mono text-xs text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+          <div className="flex items-center gap-3">
+            <RefreshCw className="w-4 h-4 animate-spin text-emerald-400" />
+            <span>
+              <strong>OTOMATİK İNDEKSLEME:</strong> [{autoIndexingProgress.current}/{autoIndexingProgress.total}] "{autoIndexingProgress.name}" şifresi çözülüyor ve içerik dizinleniyor...
+            </span>
+          </div>
+          <span className="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[9px] uppercase tracking-widest px-2.5 py-1">
+            OTOMATİK ÇÖZÜM
+          </span>
+        </div>
+      )}
 
       {/* Stats Summary Panel */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 animate-slide-up" style={{ animationDelay: '50ms' }}>

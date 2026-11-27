@@ -28,6 +28,24 @@ export default function Login() {
     setLoading(false)
   }
 
+  async function handleAnonymousLogin() {
+    setLoading(true);
+    setError('');
+    const anonKey = 'ASH-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+    try {
+      const res = await api.auth(anonKey);
+      if (res.ok) {
+        setKey(anonKey);
+        nav('/dashboard');
+      } else {
+        setError(res.error || 'Uplink failed.');
+      }
+    } catch {
+      setError('Uplink failed. Check connection to mainframe.');
+    }
+    setLoading(false);
+  }
+
   return (
     <div className="min-h-screen bg-[#050814] flex items-center justify-center p-4 relative overflow-hidden font-sans">
       {/* Dynamic Space Background */}
@@ -111,6 +129,16 @@ export default function Login() {
                   : <><ShieldCheck className="w-4 h-4 text-cyan-200" /> INITIALIZE UPLINK</>
                 }
               </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleAnonymousLogin}
+              disabled={loading}
+              className="w-full py-2.5 px-4 bg-cyan-950/40 hover:bg-cyan-900/50 border border-cyan-800/40 rounded-lg text-cyan-300 font-mono text-xs tracking-wider transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+            >
+              <Fingerprint className="w-3.5 h-3.5 text-cyan-400" />
+              ANONİM GİRİŞ
             </button>
           </form>
 
