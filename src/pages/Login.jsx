@@ -17,6 +17,7 @@ export default function Login() {
     try {
       const res = await api.auth(key.trim())
       if (res.ok) {
+        sessionStorage.removeItem('__v_intro_shown')
         setKey(key.trim())
         nav('/dashboard')
       } else {

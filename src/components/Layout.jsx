@@ -62,6 +62,14 @@ export default function Layout() {
   const navigate = useNavigate()
   const [agents, setAgents] = useState([])
   const [menuOpen, setMenuOpen] = useState(false)
+  const [showIntro, setShowIntro] = useState(() => sessionStorage.getItem('__v_intro_shown') !== 'true')
+
+  useEffect(() => {
+    if (!showIntro) return
+    sessionStorage.setItem('__v_intro_shown', 'true')
+    const t = setTimeout(() => setShowIntro(false), 3250)
+    return () => clearTimeout(t)
+  }, [showIntro])
 
   // Privacy Protection State
   const [privacyLocked, setPrivacyLocked] = useState(false)
@@ -197,6 +205,7 @@ export default function Layout() {
   }, [])
 
   function logout() {
+    sessionStorage.removeItem('__v_intro_shown')
     clearKey()
     navigate('/login')
   }
@@ -352,6 +361,26 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen bg-black text-white">
+      {showIntro && (
+        <div className="ashfir-intro no-scramble">
+          <div className="ashfir-intro-glow" />
+          <div className="ashfir-intro-stage">
+            <div className="ashfir-intro-line-top" />
+            <div className="ashfir-intro-title" aria-label="ASHFIR">
+              {'ASHFIR'.split('').map((ch, idx) => (
+                <span
+                  key={idx}
+                  className="ashfir-intro-char"
+                  style={{ animationDelay: `${idx * 80}ms, ${850 + idx * 55}ms` }}
+                >
+                  {ch}
+                </span>
+              ))}
+            </div>
+            <div className="ashfir-intro-line" />
+          </div>
+        </div>
+      )}
       {/* Desktop Sidebar */}
       <aside className="w-56 flex-shrink-0 hidden md:flex flex-col fixed inset-y-0 left-0 z-30">
         {renderSidebarContent(false)}

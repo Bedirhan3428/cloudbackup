@@ -13,9 +13,9 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  *,
-  *::before,
-  *::after {
+  *:not(.ashfir-intro):not(.ashfir-intro *),
+  *:not(.ashfir-intro):not(.ashfir-intro *)::before,
+  *:not(.ashfir-intro):not(.ashfir-intro *)::after {
     box-sizing: border-box;
     animation: none !important;
     transition: none !important;
@@ -82,5 +82,177 @@
 
   .badge {
     @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-semibold font-mono;
+  }
+}
+
+/* Giriş Ekranı Sinematik ASHFIR İntro Animasyonu */
+.ashfir-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+  animation: ashfirOverlayFade 3.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.ashfir-intro-glow {
+  position: absolute;
+  width: min(460px, 80vw);
+  height: min(460px, 80vw);
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 68%);
+  animation: ashfirGlowPulse 3.1s ease-in-out forwards;
+}
+
+.ashfir-intro-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: ashfirStageExit 3.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ashfir-intro-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.45rem, 2.2vw, 1.35rem);
+  font-family: 'JetBrains Mono', 'Inter', monospace;
+  font-size: clamp(2.6rem, 8vw, 5.4rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  user-select: none;
+  position: relative;
+}
+
+.ashfir-intro-char {
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(
+    110deg,
+    #8a8a8a 0%,
+    #ffffff 38%,
+    #ffffff 50%,
+    #9a9a9a 62%,
+    #ffffff 100%
+  );
+  background-size: 240% 100%;
+  background-position: 120% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  transform: translateY(22px) scale(0.9);
+  filter: blur(12px);
+  animation:
+    ashfirCharIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    ashfirShimmer 1.4s ease-in-out 0.85s forwards;
+}
+
+.ashfir-intro-line {
+  width: min(300px, 60vw);
+  height: 1px;
+  margin-top: 1.4rem;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+  transform-origin: center;
+  opacity: 0;
+  animation: ashfirLineSweep 2.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ashfir-intro-line-top {
+  width: min(140px, 32vw);
+  height: 1px;
+  margin-bottom: 1.4rem;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform-origin: center;
+  opacity: 0;
+  animation: ashfirLineSweep 2.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+@keyframes ashfirOverlayFade {
+  0%, 74% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes ashfirGlowPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes ashfirCharIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.9);
+    filter: blur(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes ashfirShimmer {
+  0% {
+    background-position: 120% 0;
+    text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+  50% {
+    background-position: 0% 0;
+    text-shadow: 0 0 28px rgba(255, 255, 255, 0.32);
+  }
+  100% {
+    background-position: -100% 0;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.12);
+  }
+}
+
+@keyframes ashfirStageExit {
+  0%, 72% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+    filter: blur(8px);
+  }
+}
+
+@keyframes ashfirLineSweep {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  30% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  72% {
+    opacity: 0.85;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0.15);
   }
 }

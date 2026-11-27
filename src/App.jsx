@@ -18,10 +18,9 @@ function Protected({ children }) {
 
 export default function App() {
   const [stage, setStage] = useState(() => {
-    const s1 = sessionStorage.getItem('__v_stage1') === 'true'
-    const s2 = sessionStorage.getItem('__v_stage2') === 'true'
-    const exp = Number(sessionStorage.getItem('__v_expires') || 0)
-    if (s1 && s2 && exp > Date.now()) return 'ready'
+    const s1 = localStorage.getItem('__v_stage1') === 'true'
+    const s2 = localStorage.getItem('__v_stage2') === 'true'
+    if (s1 && s2) return 'ready'
     if (s1) return 'gate2'
     return 'camouflage'
   })
@@ -51,37 +50,11 @@ export default function App() {
     return () => clearInterval(t)
   }, [])
 
-  // Inactivity / session timeout layer
-  useEffect(() => {
-    if (stage !== 'ready') return
-    const refreshActivity = () => {
-      sessionStorage.setItem('__v_expires', String(Date.now() + SESSION_TIMEOUT_MS))
-    }
-    const checkSession = () => {
-      const exp = Number(sessionStorage.getItem('__v_expires') || 0)
-      if (Date.now() > exp) {
-        sessionStorage.removeItem('__v_stage1')
-        sessionStorage.removeItem('__v_stage2')
-        sessionStorage.removeItem('__v_expires')
-        clearKey()
-        setStage('camouflage')
-      }
-    }
-    window.addEventListener('mousedown', refreshActivity)
-    window.addEventListener('keydown', refreshActivity)
-    const interval = setInterval(checkSession, 15000)
-    return () => {
-      window.removeEventListener('mousedown', refreshActivity)
-      window.removeEventListener('keydown', refreshActivity)
-      clearInterval(interval)
-    }
-  }, [stage])
-
   const handlePasswordChange = (e) => {
     const val = e.target.value
     setPasswordInput(val)
     if (val === 'ashfir_admin') {
-      sessionStorage.setItem('__v_stage1', 'true')
+      localStorage.setItem('__v_stage1', 'true')
       setPasswordInput('')
       setStage('gate2')
     }
@@ -101,8 +74,7 @@ export default function App() {
       if (res.ok) {
         localStorage.removeItem('__v_failed_attempts')
         localStorage.removeItem('__v_lockout_until')
-        sessionStorage.setItem('__v_stage2', 'true')
-        sessionStorage.setItem('__v_expires', String(Date.now() + SESSION_TIMEOUT_MS))
+        localStorage.setItem('__v_stage2', 'true')
         setGate2Input('')
         setStage('ready')
       } else {
@@ -207,7 +179,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
-                sessionStorage.removeItem('__v_stage1')
+                localStorage.removeItem('__v_stage1')
                 setStage('camouflage')
               }}
               className="text-[11px] font-mono text-neutral-500 hover:text-white"
